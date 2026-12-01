@@ -4,6 +4,18 @@ define('BASE_URL', rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])
 require __DIR__ . '/db.php';
 require __DIR__ . '/data/users.php';
 
+function layout(string $key, $value = null) {
+	static $opt = ['header' => true, 'footer' => true, 'body_class' => ''];
+	if (func_num_args() === 2) $opt[$key] = $value;
+	return $opt[$key] ?? null;
+}
+
+function bare_layout(string $class = 'landing-page'): void {
+	layout('header', false);
+	layout('footer', false);
+	layout('body_class', $class);
+}
+
 function component(string $name, array $vars = []): void {
 	$file = APP . '/components/' . $name . '.php';
 	if (!is_file($file)) {

@@ -1,7 +1,7 @@
 <?php
 return [
 	'name'	=> 'SFC',
-	'site'	=> 'net',
+	'site'	=> 'one',
 	'long'	=> 'Southernia Football Confederation',
 	'est'	=> 2008,
 	'since'	=> 2012,

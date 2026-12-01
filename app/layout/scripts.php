@@ -4,8 +4,10 @@
 		const navMenu    = document.querySelector('.navigation-menu');
 		const toggleBtn  = document.querySelector('.nav-toggle');
 		const toggleMenu = document.querySelector('.navigation-toggle');
-		const icon       = toggleBtn.querySelector('.material-symbols-outlined');
-		const desktop    = window.matchMedia('(min-width: 768px)');
+		if (!navMenu || !toggleBtn || !toggleMenu) return;
+
+		const icon    = toggleBtn.querySelector('.material-symbols-outlined');
+		const desktop = window.matchMedia('(min-width: 768px)');
 
 		toggleMenu.inert = true;
 		toggleBtn.setAttribute('aria-expanded', 'false');

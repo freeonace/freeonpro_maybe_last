@@ -20,6 +20,11 @@
 	);
 
 	--navbar-link: rgb(from var(--navbar-col) calc(r * 0.75) calc(g * 0.75) calc(b * 0.75));
+
+	--bg-body: var(--body-col);
+
+	--body-fg: var(--text-col);
+	--body-sub: var(--text-sub);
 }
 
 :root {
@@ -53,7 +58,7 @@ body, html, body * {
 }
 
 body {
-	background-color: var(--body-col);
+	background-color: var(--bg-body);
 	color: var(--text-col);
 }
 

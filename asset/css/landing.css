@@ -1,52 +1,133 @@
-:root {
-	--cover-w: max(100vw, 171.55vh);
-	--cover-h: max(58.29vw, 100vh);
-	--gradient-1: light-dark(#6E241C, #05141F);
-	--gradient-2: light-dark(#B94B3E, #194146);
-	--gradient-3: light-dark(#D4867E, #2D6E6C);
-	--gradient-4: light-dark(#EBC4C0, #419C92);
-	--gradient-5: light-dark(#F7F8FA, #55C9B9);
-	--radial-gradient-1: color-mix(in srgb, var(--gradient-1) 30%, transparent);
-	--radial-gradient-2: color-mix(in srgb, var(--gradient-2) 35%, transparent);
-	--radial-gradient-3: color-mix(in srgb, var(--gradient-3) 10%, transparent);
-	--radial-gradient-4: color-mix(in srgb, var(--gradient-4) 15%, transparent);
-	--radial-gradient-5: color-mix(in srgb, var(--gradient-5) 25%, transparent);
-}
-
 body.landing-page {
-	margin: 0;
-	background-color: var(--body-col); /* fallback */
+	background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg-body) 50%, transparent), var(--bg-body) 100%), radial-gradient(ellipse at top left, 
+		color-mix(in srgb, var(--accent) 25%, transparent), transparent 50%), radial-gradient(ellipse at top right, 
+		color-mix(in srgb, var(--navbar-bg) 25%, transparent), transparent 50%), radial-gradient(ellipse at center right, 
+		color-mix(in srgb, var(--accent) 25%, transparent), transparent 50%), radial-gradient(ellipse at center left, 
+		color-mix(in srgb, var(--navbar-bg) 25%, transparent), transparent 50%);
 	min-height: 100vh;
-	background-image:
-	/* lingkaran ungu bawah tengah */
-	radial-gradient(circle calc(var(--cover-w) * .52) at 32% 149.2%,
-		var(--radial-gradient-3) 99.8%, transparent 100%),
-	/* lingkaran gelap bawah */
-	radial-gradient(circle calc(var(--cover-w) * .52) at 22% 169.8%,
-		var(--radial-gradient-1) 99.8%, transparent 100%),
-	/* lingkaran terang kanan */
-	radial-gradient(circle calc(var(--cover-w) * .37) at 111% 37.7%,
-		var(--radial-gradient-2) 99.8%, transparent 100%),
-	/* lingkaran oranye kanan atas */
-	radial-gradient(circle calc(var(--cover-w) * .485) at 107.5% -19.7%,
-		var(--radial-gradient-4) 99.8%, transparent 100%),
-	/* lingkaran besar gelap kiri */
-	radial-gradient(circle calc(var(--cover-w) * .62) at -26% 48%,
-		var(--radial-gradient-5) 99.8%, transparent 100%),
-	/* gradient dasar */
-	linear-gradient(to top right,
-		var(--gradient-5) 0%,
-		var(--gradient-4) 30%,
-		var(--gradient-3) 62%,
-		var(--gradient-2) 100%);
-	background-repeat: no-repeat;
-	background-size: var(--cover-w) var(--cover-h);
-	background-position: center;
-	background-attachment: fixed;
 }
 
 body.landing-page {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	text-align: center;
+	padding-inline: 1rem;
+	padding-block: 3rem;
+}
+
+.landing-page main {
+	gap: 1rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	.landing-border {
+		color: var(--bs-fg-2);
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		gap: .5rem;
+	}
+
+	.landing-border::before {
+		content: "";
+		width: 100%;
+		height: 2px;
+		background-color: var(--bs-fg-2);
+		border-radius: 100% 15% 15% 100%;
+		background-image: linear-gradient(to right, var(--bs-fg-4), var(--bs-fg-2));
+	}
+
+	.landing-border::after {
+		content: "";
+		width: 100%;
+		height: 2px;
+		background-color: var(--bs-fg-2);
+		border-radius: 15% 100% 100% 15%;
+		background-image: linear-gradient(to left, var(--bs-fg-4), var(--bs-fg-2));
+	}
+}
+
+.landing-menu {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	column-gap: 3rem;
+	row-gap: 1.5rem;
+	grid-auto-rows: 1fr;
+
+	@media ( width < 768px) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.landing-card {
+	text-decoration: none;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 200px;
+	gap: .5rem;
+
+	& .symbol {
+		font-size: clamp(3rem, 1.75rem + 2vw, 5rem);
+		/*color: var(--accent);*/
+		background: linear-gradient(135deg, var(--accent), var(--accent-700));
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+		display: inline-block;
+		transition: transform .2s ease-in-out;
+	}
+
+	& .menu-name {
+		font-weight: 600;
+		font-size: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+		color: var(--body-fg);
+		transition: transform .2s ease-in-out;
+	}
+
+	& .menu-subs {
+		display: inline;
+		line-height: 1.25;
+	}
+
+	& .menu-action {
+		margin-top: auto;
+		display: flex;
+		align-items: center;
+		gap: .25rem;
+		color: var(--accent);
+		transition: color .2s ease-in-out, transform .2s ease-in-out;
+
+		& span {
+			font-size: 1rem;
+		}
+	}
+}
+
+.landing-card:hover {
+	& .symbol {
+		transform: scale(1.15);
+	}
+
+	& .menu-action {
+		color: oklch(from var(--accent) calc(l * .95) calc(c * 1.1) h);
+		transform: scale(1.1);
+	}
+}
+
+@media ( width >= 768px ) {
+	.landing-border, .landing-menu {
+		padding-block: 1rem;
+	}
+}
+
+@media ( width < 768px ) {
+	.landing-border, .landing-menu {
+		padding-block: .25rem;
+	}
 }
