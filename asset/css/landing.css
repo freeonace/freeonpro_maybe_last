@@ -1,35 +1,52 @@
 :root {
-	--body-col: light-dark(#F7F8FA, #05141f);
-	--primary-col: light-dark(#B94B3E, #55C9B9);
-
-	--color-one: ;
+	--cover-w: max(100vw, 171.55vh);
+	--cover-h: max(58.29vw, 100vh);
+	--gradient-1: light-dark(#6E241C, #05141F);
+	--gradient-2: light-dark(#B94B3E, #194146);
+	--gradient-3: light-dark(#D4867E, #2D6E6C);
+	--gradient-4: light-dark(#EBC4C0, #419C92);
+	--gradient-5: light-dark(#F7F8FA, #55C9B9);
+	--radial-gradient-1: color-mix(in srgb, var(--gradient-1) 30%, transparent);
+	--radial-gradient-2: color-mix(in srgb, var(--gradient-2) 35%, transparent);
+	--radial-gradient-3: color-mix(in srgb, var(--gradient-3) 10%, transparent);
+	--radial-gradient-4: color-mix(in srgb, var(--gradient-4) 15%, transparent);
+	--radial-gradient-5: color-mix(in srgb, var(--gradient-5) 25%, transparent);
 }
-body {
+
+body.landing-page {
 	margin: 0;
 	background-color: var(--body-col); /* fallback */
 	min-height: 100vh;
 	background-image:
-    /* lingkaran ungu bawah tengah */
-    radial-gradient(circle 52vw at 32vw 87vw,
-    	rgba(70, 10, 160, .30) 99.8%, transparent 100%),
-    /* lingkaran gelap bawah */
-    radial-gradient(circle 52vw at 22vw 99vw,
-    	rgba(15, 5, 140, .35) 99.8%, transparent 100%),
-    /* lingkaran terang kanan */
-    radial-gradient(circle 37vw at 111vw 22vw,
-    	rgba(255, 255, 255, .10) 99.8%, transparent 100%),
-    /* lingkaran oranye kanan atas */
-    radial-gradient(circle 48.5vw at 107.5vw -11.5vw,
-    	rgba(255, 170, 120, .15) 99.8%, transparent 100%),
-    /* lingkaran besar gelap kiri */
-    radial-gradient(circle 62vw at -26vw 28vw,
-    	rgba(20, 0, 150, .25) 99.8%, transparent 100%),
-    /* gradient dasar */
-    linear-gradient(to top right,
-    	#10069a 0%,
-    	#5a0fa0 30%,
-    	#a916ab 62%,
-    	#eaa66a 100%);
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+	/* lingkaran ungu bawah tengah */
+	radial-gradient(circle calc(var(--cover-w) * .52) at 32% 149.2%,
+		var(--radial-gradient-3) 99.8%, transparent 100%),
+	/* lingkaran gelap bawah */
+	radial-gradient(circle calc(var(--cover-w) * .52) at 22% 169.8%,
+		var(--radial-gradient-1) 99.8%, transparent 100%),
+	/* lingkaran terang kanan */
+	radial-gradient(circle calc(var(--cover-w) * .37) at 111% 37.7%,
+		var(--radial-gradient-2) 99.8%, transparent 100%),
+	/* lingkaran oranye kanan atas */
+	radial-gradient(circle calc(var(--cover-w) * .485) at 107.5% -19.7%,
+		var(--radial-gradient-4) 99.8%, transparent 100%),
+	/* lingkaran besar gelap kiri */
+	radial-gradient(circle calc(var(--cover-w) * .62) at -26% 48%,
+		var(--radial-gradient-5) 99.8%, transparent 100%),
+	/* gradient dasar */
+	linear-gradient(to top right,
+		var(--gradient-5) 0%,
+		var(--gradient-4) 30%,
+		var(--gradient-3) 62%,
+		var(--gradient-2) 100%);
+	background-repeat: no-repeat;
+	background-size: var(--cover-w) var(--cover-h);
+	background-position: center;
+	background-attachment: fixed;
+}
+
+body.landing-page {
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
