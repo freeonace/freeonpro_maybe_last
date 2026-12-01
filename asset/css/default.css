@@ -16,7 +16,7 @@
 	);
 	--navbar-footer-bg: light-dark(
 		color-mix(in srgb, white 50%, var(--body-col)),
-		color-mix(in srgb, darkslategray 15%, var(--body-col))
+		color-mix(in srgb, darkslategray 10%, var(--body-col))
 	);
 
 	--navbar-link: rgb(from var(--navbar-col) calc(r * 0.75) calc(g * 0.75) calc(b * 0.75));

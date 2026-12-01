@@ -1,61 +1,42 @@
 <?php
 return [
 	'sections'	=> [
-		'home'			=> ['label' => 'HOME', 'name' => 'Home', 'icon' => 'home', 'group' => 'home'],
+		'home'			=> ['label' => 'SFC ONE', 'name' => 'One', 'icon' => 'home', 'group' => 'home'],
 
-		'competition'	=> ['label' => 'COMPETITION', 'name' => 'Competition','icon' => 'sports_soccer' , 'group' => 'competition'],
+		'nations'		=> ['label' => 'SFC NATIONS', 'name' => 'Nations' , 'icon' => 'flag_circle', 'group' => 'nations', 'comp' => 5],
 
-		'database'		=> ['label' => 'DATABASE', 'name' => 'Database', 'icon' => 'database', 'group' => 'database'],
+		'continental'	=> ['label' => 'SFC CONTINENTAL', 'name' => 'Continental', 'icon' => 'public', 'group' => 'competition', 'comp' => 1],
 
-		'shop'			=> ['label' => 'SHOP', 'name' => 'Shop', 'icon' => 'shopping_bag', 'group' => 'shop'],
+		'challenge'		=> ['label' => 'SFC CHALLENGE', 'name' => 'Challenge', 'icon' => 'globe', 'group' => 'competition', 'comp' => 2],
+
+		'champions'		=> ['label' => 'SFC CHAMPIONS', 'name' => 'Champions', 'icon' => 'stars', 'group' => 'champions', 'comp' => 3],
 
 		// Users
-		'account'	=> ['label' => 'ACCOUNT', 'name' => 'Account', 'icon' => 'person', 'group' => 'account', 'hidden' => true],
-		'admin'		=> ['label' => 'ADMIN', 'name' => 'Admin', 'icon' => 'fa-user-shield', 'group' => 'admin', 'hidden' => true],
+		'account'		=> ['label' => 'ACCOUNT', 'name' => 'Account', 'icon' => 'fa-user', 'group' => 'account', 'hidden' => true],
+		'admin'			=> ['label' => 'ADMIN', 'name' => 'Admin', 'icon' => 'fa-user-shield', 'group' => 'admin', 'hidden' => true],
 
 	],
 	'groups' => [
-		'home'			=> [
-			'about' => 'About', 'association' => 'Association', 'news' => 'News'
+		'home'		=> [
+			'about' => 'About', 'association' => 'Association', 'news' => 'News', 'store' => 'Store',
 		],
+
+		'nations'	=> [
+			'matches' => 'Matches', 'standings' => 'Standings', 'team-stats' => 'Team & Stats',
+		],
+
 		'competition'	=> [
-			'nations' => 'Nations', 'continental' => 'Continental', 'challenge' => 'Challenge', 'champions' => 'Champions',
+			'draw' => 'Draw', 'table' => 'Table', 'stats' => 'Stats', 'history' => 'History',
 		],
-		'database'	=> [
-			'teams' => 'Teams', 'players' => 'Players', 'fixtures' => 'Fixtures', 'leagues' => 'Leagues', 'transfers' => 'Transfers', 'coaches' => 'Coaches',
-		],
-		'shop'			=> [],
+
+		'champions'		=> ['match' => 'Match', 'history' => 'History'],
 
 		// Users
 		'account'	=> ['signin' => 'Sign In', 'signup' => 'Sign Up', 'signout' => 'Sign Out', 'icon' => 'Change Icon'],
 		'admin'		=> [],
 	],
-
-	'meta' => [
-		'competition' => [
-			'nations'		=> ['id' => 5, 'title' => 'SFC Nations Cup',     'tier' => 'National Major Competition', 'var' => '2457C5', 'icon' => 'flag'],
-			'continental'	=> ['id' => 1, 'title' => 'SFC Continental Cup', 'tier' => '1-Tier Major Competition',   'var' => '6245C5', 'icon' => 'public'],
-			'challenge'		=> ['id' => 2, 'title' => 'SFC Challenge Cup',   'tier' => '2-Tier Major Competition',   'var' => '657D2D', 'icon' => 'military_tech'],
-			'champions'		=> ['id' => 3, 'title' => 'SFC Champions Cup',   'tier' => 'Honour Major Competition',   'var' => '699BB1', 'icon' => 'emoji_events'],
-		],
-
-		'database' => [
-			'teams'     => ['icon' => 'shield',       'title' => 'Teams',     'sub' => 'Team Database',     'desc' => 'Browse teams across all {site} leagues and competitions.'],
-			'players'   => ['icon' => 'person',       'title' => 'Players',   'sub' => 'Player Database',   'desc' => 'Discover players, profiles and career statistics across {site}.'],
-			'fixtures'  => ['icon' => 'sports_score', 'title' => 'Fixtures',  'sub' => 'Fixture Database',  'desc' => 'Explore upcoming fixtures and match results across {site} competitions.'],
-			'leagues'   => ['icon' => 'trophy',       'title' => 'Leagues',   'sub' => 'League Database',   'desc' => 'Discover {site} leagues, cups and competition records.'],
-			'transfers' => ['icon' => 'handshake',    'title' => 'Transfers', 'sub' => 'Transfer Database', 'desc' => 'Follow player movements and transfer activity across {site} clubs.'],
-			'coaches'   => ['icon' => 'productivity', 'title' => 'Coaches',   'sub' => 'Coach Database',    'desc' => ''],
-		],
-	],
 	
 	'args' => [
-		'database/leagues'		=> 3,
-		'database/teams'		=> 3,
-		'database/players'		=> 3,
-		'database/coaches'		=> 3,
-		'database/fixtures'		=> 4,
-		'home/association'		=> 7,
 	],
 
 	// Perubahan menu saat admin login (lihat menu_for_user() di data/users.php).
@@ -77,7 +58,7 @@ return [
 		'replace' => [
 			'home' => ['label' => 'ADMIN', 'name' => 'Admin', 'icon' => 'fa-user-group', 'url' => 'admin'],
 		],
-		'hide'    => ['competition', 'home', 'shop', 'database'],
+		'hide'    => ['home', 'nations', 'continental', 'challenge', 'champions'],
 		'groups'  => [
 			'admin' => [
 				'dashboard' => 'Dashboard', 'users' => 'Users', 'chat' => 'Chat',
