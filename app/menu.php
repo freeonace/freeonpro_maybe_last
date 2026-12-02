@@ -18,7 +18,7 @@ return [
 	],
 	'groups' => [
 		'home'		=> [
-			'about' => 'About', 'association' => 'Association', 'team' => 'Team', 'league' => 'League', 'fixture' => 'Fixture', 'player' => 'Player', 'transfer' => 'Transfer',
+			'association' => 'Association', 'team' => 'Team', 'league' => 'League', 'fixture' => 'Fixture', 'player' => 'Player', 'news' => 'News',
 		],
 
 		'nations'	=> [
@@ -29,7 +29,7 @@ return [
 			'draw' => 'Draw', 'table' => 'Table', 'team-stats' => 'Team & Stats', 'history' => 'History', 'news' => 'News',
 		],
 
-		'champions'		=> ['matches' => 'Matches', 'history' => 'History', 'about' => 'About',],
+		'champions'		=> ['matches' => 'Matches', 'history' => 'History', 'news' => 'News',],
 
 		// Users
 		'account'	=> ['signin' => 'Sign In', 'signup' => 'Sign Up', 'signout' => 'Sign Out', 'icon' => 'Change Icon'],

@@ -156,6 +156,8 @@ body.landing-page, body.account {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	flex-direction: column;
+	row-gap: 1rem;
 }
 
 .signin-card, .signup-card {
@@ -185,8 +187,6 @@ body.landing-page, body.account {
 
 	.sign-header {
 		max-width: 50rem;
-		flex-direction: column;
-		row-gap: 1rem;
 	}
 
 	.signin-card, .signup-card {

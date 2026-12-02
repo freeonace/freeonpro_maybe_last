@@ -28,7 +28,7 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 			<a class="btn-setting">
 				<span class="material-symbols-outlined">settings</span>
 			</a>
-			<a class="btn-user">
+			<a class="btn-user" href="<?= e(url('account','signin')) ?>">
 				<span class="material-symbols-outlined">account_circle</span>
 			</a>
 		</div>
