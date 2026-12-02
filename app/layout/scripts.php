@@ -1,4 +1,73 @@
 <script>
+		(function () {
+		var root = document.documentElement;
+		var items = document.querySelectorAll('[data-theme-value]');
+		var mq = matchMedia('(prefers-color-scheme: dark)');
+
+		function apply(pref) {
+			var dark = pref === 'dark' || (pref === 'system' && mq.matches);
+			root.setAttribute('data-theme-pref', pref);
+			root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+			root.style.colorScheme = dark ? 'dark' : 'light';
+			items.forEach(function (el) {
+				var on = el.dataset.themeValue === pref;
+				el.classList.toggle('active', on);
+				if (on) el.setAttribute('aria-current', 'true');
+				else el.removeAttribute('aria-current');
+			});
+		}
+
+		items.forEach(function (el) {
+			el.addEventListener('click', function () {
+				var pref = el.dataset.themeValue;
+				try { localStorage.setItem('theme', pref); } catch (err) {}
+				apply(pref);
+			});
+		});
+
+		mq.addEventListener('change', function () {
+			if (root.getAttribute('data-theme-pref') === 'system') apply('system');
+		});
+
+		addEventListener('storage', function (e) {
+			if (e.key === 'theme') apply(e.newValue || 'system');
+		});
+
+		addEventListener('pageshow', function (e) {
+			if (!e.persisted) return;
+			var p = 'system';
+			try { p = localStorage.getItem('theme') || 'system'; } catch (err) {}
+			apply(p);
+		});
+
+		apply(root.getAttribute('data-theme-pref') || 'system');
+
+		addEventListener('load', function () {
+			requestAnimationFrame(function () {
+				requestAnimationFrame(function () { root.classList.add('ready'); });
+			});
+		});
+
+		var interacted = false;
+		['pointerdown', 'keydown'].forEach(function (t) {
+			addEventListener(t, function () { interacted = true; }, true);
+		});
+		var menuEl = document.querySelector('.menu');
+		if (menuEl) {
+			new MutationObserver(function () {
+				if (menuEl.classList.contains('show') && !interacted) {
+					console.warn('[menu] open', {
+						ms: Math.round(performance.now()),
+						readyState: document.readyState,
+						ready: root.classList.contains('ready')
+					});
+				}
+			}).observe(menuEl, { attributes: true, attributeFilter: ['class'] });
+		}
+	})();
+</script>
+
+<script>
 	document.addEventListener('DOMContentLoaded', () => {
 		const root       = document.documentElement;
 		const navMenu    = document.querySelector('.navigation-menu');

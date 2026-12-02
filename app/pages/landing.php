@@ -30,6 +30,6 @@
 <?php endforeach; ?>
 </div>
 <div class="d-grid" style="grid-template-columns: repeat(2, 1fr); gap: 1rem;">
-	<a role="button" class="btn-outline theme-inverse rounded-pill" href="">Sign In</a>
-	<a role="button" class="btn-outline theme-inverse rounded-pill" href="">Sign Up</a>
+	<a role="button" class="btn-outline theme-inverse rounded-pill" href="<?= e(url('account','signin')) ?>">Sign In</a>
+	<a role="button" class="btn-outline theme-inverse rounded-pill" href="<?= e(url('account','signup')) ?>">Sign Up</a>
 </div>

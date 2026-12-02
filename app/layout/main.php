@@ -1,5 +1,6 @@
+<?php $theme = site_theme($menu, $section); ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"<?= $theme !== '' ? ' data-theme="' . e($theme) . '"' : '' ?>>
 <head>
 	<?php require __DIR__ . '/head.php'; ?>
 </head>

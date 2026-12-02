@@ -96,10 +96,8 @@ function page_title(?string $set = null): ?string {
 	return $t;
 }
 
-function comp_data(?string $set = null): ?string {
-	static $t = null;
-	if ($set !== null) $t = $set;
-	return $t;
+function site_theme(array $menu, string $section): string {
+	return !empty($menu['sections'][$section]['comp']) ? $section : '';
 }
 
 function cup_nav(?array $set = null): ?array {

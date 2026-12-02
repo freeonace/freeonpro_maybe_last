@@ -80,14 +80,14 @@ body.landing-page {
 		-webkit-text-fill-color: transparent;
 		color: transparent;
 		display: inline-block;
-		transition: transform .2s ease-in-out;
+		transition: transform .15s ease-in-out;
 	}
 
 	& .menu-name {
-		font-weight: 600;
+		font-weight: 700;
 		font-size: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
 		color: var(--body-fg);
-		transition: transform .2s ease-in-out;
+		transition: transform .15s ease-in-out;
 	}
 
 	& .menu-subs {
@@ -101,7 +101,7 @@ body.landing-page {
 		align-items: center;
 		gap: .25rem;
 		color: var(--accent);
-		transition: color .2s ease-in-out, transform .2s ease-in-out;
+		transition: color .15s ease-in-out, transform .15s ease-in-out;
 
 		& span {
 			font-size: 1rem;
@@ -109,7 +109,8 @@ body.landing-page {
 	}
 }
 
-.landing-card:hover {
+.landing-card:hover, .landing-card:focus {
+	outline: none;
 	& .symbol {
 		transform: scale(1.15);
 	}

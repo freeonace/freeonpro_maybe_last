@@ -1,0 +1,1 @@
+<?php bare_layout(); ?>

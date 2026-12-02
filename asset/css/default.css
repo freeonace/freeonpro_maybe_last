@@ -45,6 +45,46 @@
 	--nav-height: 50px;
 }
 
+[data-theme-pref="light"] {
+	color-scheme: light;
+}
+
+[data-theme-pref="dark"] {
+	color-scheme: dark;
+}
+
+[data-theme="nations"] {
+	--primary-col: light-dark(#2457C5, #4F8FE8);
+	--body-col: light-dark(#EBEFF5, #061226);
+	--navbar-col: light-dark(#152A4A, #B9D5FF);
+	--text-sub: light-dark(#ffffff, #000000);
+	--text-col: light-dark(#000000, #ffffff);
+}
+
+[data-theme="continental"] {
+	--primary-col: light-dark(#6245C5, #9B85F2);
+	--body-col: light-dark(#F1EDFA, #1D1430);
+	--navbar-col: light-dark(#251D49, #D5CBFF);
+	--text-sub: light-dark(#ffffff, #000000);
+	--text-col: light-dark(#000000, #ffffff);
+}
+
+[data-theme="challenge"] {
+	--primary-col: light-dark(#657D2D, #A5BB50);
+	--body-col: light-dark(#F4F7E9, #151c0d);
+	--navbar-col: light-dark(#2F3823, #DCE6B4);
+	--text-sub: light-dark(#ffffff, #000000);
+	--text-col: light-dark(#000000, #ffffff);
+}
+
+[data-theme="champions"] {
+	--primary-col: light-dark(#699BB1, #A9D0DF);
+	--body-col: light-dark(#F2F8FA, #101D24);
+	--navbar-col: light-dark(#1D3440, #E3F3F8);
+	--text-sub: light-dark(#ffffff, #000000);
+	--text-col: light-dark(#000000, #ffffff);
+}
+
 /* Component */
 *, *::before, *::after {
 	box-sizing: border-box;
@@ -213,7 +253,7 @@ html.nav-open {
 	flex-wrap: nowrap;
 	gap: 1rem;
 
-	a {
+	.nav-ref {
 		outline: none;
 		text-decoration: none;
 		line-height: .5;
@@ -227,6 +267,10 @@ html.nav-open {
 		aspect-ratio: 1/1;
 
 		&:hover, &:focus {
+			color: var(--navbar-col);
+		}
+
+		&.active {
 			color: var(--navbar-col);
 		}
 	}

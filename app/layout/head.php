@@ -3,6 +3,19 @@
 <title><?= e(page_title() ?? $title) ?> | <?= e(site('name').site('site')) ?></title>
 <link rel="icon" type="image/x-icon" href="<?= asset('favicon.ico') ?>" sizes="any">
 
+<script>
+	(function () {
+		var pref = 'system';
+		try { pref = localStorage.getItem('theme') || 'system'; } catch (e) {}
+		var dark = pref === 'dark' ||
+		(pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+		var root = document.documentElement;
+		root.setAttribute('data-theme-pref', pref);
+		root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+		root.style.colorScheme = dark ? 'dark' : 'light';
+	})();
+</script>
+
 <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">

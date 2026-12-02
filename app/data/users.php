@@ -1,13 +1,4 @@
 <?php
-// app/data/users.php: sesi, akun, dan penjaga halaman admin
-// Tabel: sql/user.sql
-
-/* ---------------------------------------------------------------
- * Sesi
- * ------------------------------------------------------------- */
-
-// Tanpa $create, sesi hanya dibuka bila browser sudah membawa cookie sesi,
-// jadi pengunjung yang belum login tidak diberi cookie apa pun.
 function auth_start(bool $create = false): void {
 	if (session_status() === PHP_SESSION_ACTIVE) return;
 
@@ -26,9 +17,9 @@ function auth_start(bool $create = false): void {
 
 function auth_login(int $id): void {
 	auth_start(true);
-	session_regenerate_id(true);   // cegah session fixation
+	session_regenerate_id(true);
 	$_SESSION['uid'] = $id;
-	current_user(true);            // muat ulang akun yang sudah tersimpan di cache request ini
+	current_user(true);
 }
 
 function user_signout(): void {
@@ -48,10 +39,6 @@ function user_signout(): void {
 	session_destroy();
 }
 
-/* ---------------------------------------------------------------
- * CSRF: wajib di setiap form POST
- * ------------------------------------------------------------- */
-
 function csrf_token(): string {
 	auth_start(true);
 	return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
@@ -67,7 +54,6 @@ function csrf_check(): bool {
 	return is_string($sent) && isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $sent);
 }
 
-// Kembali ke halaman asal (field hidden "back"), hanya ke alamat di situs ini.
 function redirect_back(): void {
 	$to = (string)($_POST['back'] ?? '');
 	$ok = $to !== ''
@@ -80,12 +66,6 @@ function redirect_back(): void {
 	exit;
 }
 
-/* ---------------------------------------------------------------
- * Akun
- * ------------------------------------------------------------- */
-
-// Akun yang sedang login (dibaca dari database di setiap request, jadi perubahan
-// role langsung berlaku), atau null.
 function current_user(bool $refresh = false): ?array {
 	static $user = false;
 	if ($refresh) $user = false;
@@ -102,7 +82,7 @@ function current_user(bool $refresh = false): ?array {
 	);
 	$st->execute(['id' => $id]);
 	$user = $st->fetch() ?: null;
-	if ($user === null) unset($_SESSION['uid']);   // akunnya sudah dihapus
+	if ($user === null) unset($_SESSION['uid']);
 	return $user;
 }
 
@@ -110,14 +90,10 @@ function is_admin(): bool {
 	return (current_user()['role'] ?? '') === 'admin';
 }
 
-// "HOME" user: admin -> index admin page, beside -> homepage.
 function home_url(): string {
 	return is_admin() ? url('admin') : url();
 }
 
-// Menu yang berlaku untuk pengguna ini. Pengunjung biasa mendapat menu apa adanya; admin mendapat
-// perubahan dari $menu['admin_menu'] (replace: ganti tampilan section, hide: sembunyikan dari sidebar,
-// groups: ganti sub-menu satu group). Dipanggil sebelum resolve() agar halaman admin ikut dikenali router.
 function menu_for_user(array $menu): array {
 	if (!is_admin() || empty($menu['admin_menu'])) return $menu;
 
@@ -130,7 +106,7 @@ function menu_for_user(array $menu): array {
 	}
 	foreach ($o['add'] ?? [] as $key => $sec) {
 		$menu['sections'][$key] = $sec;
-		$menu['groups'][$sec['group']] ??= [];   // group wajib ada, boleh kosong
+		$menu['groups'][$sec['group']] ??= [];
 	}
 	foreach ($o['groups'] ?? [] as $group => $subs) {
 		$menu['groups'][$group] = $subs;
@@ -138,8 +114,6 @@ function menu_for_user(array $menu): array {
 	return $menu;
 }
 
-// Panggil di awal halaman admin:   if (!admin_gate()) return;
-// Belum login -> ke halaman Sign In. Sudah login tapi bukan admin -> 403.
 function admin_gate(): bool {
 	$u = current_user();
 	if ($u === null) {
@@ -164,7 +138,6 @@ function user_signin(string $email, string $pass): bool {
 	return true;
 }
 
-// null = berhasil (langsung login), selain itu pesan kesalahan.
 function user_signup(string $name, string $email, string $pass): ?string {
 	$name  = trim($name);
 	$email = strtolower(trim($email));

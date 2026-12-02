@@ -1,21 +1,24 @@
+<?php
+$brandKey = (!empty($menu['sections'][$section]) && empty($menu['sections'][$section]['hidden']))
+	? $section
+	: 'home';
+$brandSec = $menu['sections'][$brandKey];
+$brandTo  = $brandSec['url'] ?? $brandKey;
+?>
+
 <header class="navigation-widget">
 	<div class="lg:container">
 		<div class="navigation-ref">
-			<a href="">
-				<span class="material-symbols-outlined">home</span>
+		<?php foreach ($menu['sections'] as $key => $sec):
+			if (!empty($sec['hidden'])) continue;
+			$to = $sec['url'] ?? $key;
+			$on = ($to === $section); ?>
+			<a class="nav-ref<?= $on ? ' active' : '' ?>"
+				<?= $on ? 'aria-current="' . ($page === null ? 'page' : 'true') . '"' : '' ?>
+				href="<?= url($to) ?>">
+				<span class="material-symbols-outlined"><?= e($sec['icon']) ?></span>
 			</a>
-			<a href="">
-				<span class="material-symbols-outlined">flag_circle</span>
-			</a>
-			<a href="">
-				<span class="material-symbols-outlined">public</span>
-			</a>
-			<a href="">
-				<span class="material-symbols-outlined">globe</span>
-			</a>
-			<a href="">
-				<span class="material-symbols-outlined">stars</span>
-			</a>
+		<?php endforeach; ?>
 		</div>
 		<div class="navigation-settings">
 			<a class="btn-search">
@@ -35,7 +38,10 @@
 		<button type="button" class="nav-toggle">
 			<span class="material-symbols-outlined">menu</span>
 		</button>
-		<a class="brand" data-assocs="SFC" data-menu="one" aria-label="SFCone" href=""></a>
+		<a class="brand" data-assocs="<?= e(site('name')) ?>"
+			data-menu="<?= e(strtolower($brandSec['name'])) ?>"
+			aria-label="<?= e(site('name')).e(strtolower($brandSec['name'])) ?>"
+			href="<?= e(url($brandTo)) ?>"></a>
 		<a role="button" class="nav-user">
 			<span class="material-symbols-outlined">account_circle</span>
 		</a>

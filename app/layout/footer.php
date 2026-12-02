@@ -3,35 +3,18 @@
 </footer>
 <nav class="footer-navigation">
 	<div class="lg:container">
-		<a class="foot-nav-link active" href="">
+	<?php foreach ($menu['sections'] as $key => $sec):
+		if (!empty($sec['hidden'])) continue;
+		$to = $sec['url'] ?? $key;
+		$on = ($to === $section); ?>
+		<a class="foot-nav-link<?= $on ? ' active' : '' ?>"
+			<?= $on ? 'aria-current="' . ($page === null ? 'page' : 'true') . '"' : '' ?>
+			href="<?= url($to) ?>">
 			<div class="d-flex align-items-center flex-column">
-				<span class="material-symbols-outlined">home</span>
-				<span class="footnav-menu-item">Home</span>
+				<span class="material-symbols-outlined"><?= e($sec['icon']) ?></span>
+				<span class="footnav-menu-item"><?= e($sec['name']) ?></span>
 			</div>
 		</a>
-		<a class="foot-nav-link" href="">
-			<div class="d-flex align-items-center flex-column">
-				<span class="material-symbols-outlined">flag_circle</span>
-				<span class="footnav-menu-item">Nations</span>
-			</div>
-		</a>
-		<a class="foot-nav-link" href="">
-			<div class="d-flex align-items-center flex-column">
-				<span class="material-symbols-outlined">public</span>
-				<span class="footnav-menu-item">Continental</span>
-			</div>
-		</a>
-		<a class="foot-nav-link" href="">
-			<div class="d-flex align-items-center flex-column">
-				<span class="material-symbols-outlined">globe</span>
-				<span class="footnav-menu-item">Challenge</span>
-			</div>
-		</a>
-		<a class="foot-nav-link" href="">
-			<div class="d-flex align-items-center flex-column">
-				<span class="material-symbols-outlined">stars</span>
-				<span class="footnav-menu-item">Champions</span>
-			</div>
-		</a>
+	<?php endforeach; ?>
 	</div>
 </nav>
