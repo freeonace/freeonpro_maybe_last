@@ -15,7 +15,8 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 			$on = ($to === $section); ?>
 			<a class="nav-ref<?= $on ? ' active' : '' ?>"
 				<?= $on ? 'aria-current="' . ($page === null ? 'page' : 'true') . '"' : '' ?>
-				href="<?= url($to) ?>">
+				href="<?= url($to) ?>"
+				title="<?= e($sec['label']) ?>">
 				<span class="material-symbols-outlined"><?= e($sec['icon']) ?></span>
 			</a>
 		<?php endforeach; ?>
@@ -46,15 +47,13 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 			<span class="material-symbols-outlined">account_circle</span>
 		</a>
 		<ul class="nav nav-menu">
+		<?php foreach ($subs as $key => $label): $on = ($key === $page); ?>
 			<li class="nav-item">
-				<a class="nav-link active" aria-current="page" href="">Link</a>
+				<a class="nav-link<?= $on ? ' active' : '' ?>"
+					<?= $on ? 'aria-current="page"' : '' ?>
+					href="<?= url($section, $key) ?>"><?= e($label) ?></a>
 			</li>
-			<li class="nav-item">
-				<a class="nav-link" aria-current="page" href="">Link</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" aria-current="page" href="">Link</a>
-			</li>
+		<?php endforeach; ?>
 		</ul>
 	</div>
 </nav>
