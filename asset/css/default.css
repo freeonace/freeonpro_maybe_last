@@ -205,9 +205,10 @@ html.nav-open {
 .nav-menu {
 	display: flex;
 	flex-wrap: wrap;
+	margin-bottom: 0;
 
 	.nav-item {
-		padding-inline: .25rem;
+		padding-inline: .5rem;
 	}
 
 	.nav-link {
@@ -227,7 +228,7 @@ html.nav-open {
 			content: '';
 			position: absolute;
 			left: 0;
-			bottom: 10%;
+			bottom: 0;
 			width: 0;
 			height: 2px;
 			background-color: var(--accent);

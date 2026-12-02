@@ -1,6 +1,8 @@
 <?php bare_layout(); ?>
+<div class="landing-home">
 <div class="d-flex flex-column align-items-center">
-	<h1 class="text-4xl">Welcome to <span class="brand" data-assocs="<?= e(site('name')) ?>" data-menu="<?= e(site('site')) ?>" aria-label="<?= e(site('name')).e(site('site')) ?>"></span></h1>
+	<h1 class="text-4xl">Welcome to <span class="brand" data-assocs="<?= e(site('name')) ?>" data-menu="<?= e(site('site')) ?>" aria-label="<?= e(site('name')).e(site('site')) ?>"></span>
+	</h1>
 	<span class="fg-2 fs-lg lh-1">The digital home of <?= e(site('name')) ?> Football Universe.</span>
 	<small class="fg-2 lh-1">Explore football database, competititon, and more.</small>
 </div>
@@ -32,4 +34,5 @@
 <div class="d-grid" style="grid-template-columns: repeat(2, 1fr); gap: 1rem;">
 	<a role="button" class="btn-outline theme-inverse rounded-pill" href="<?= e(url('account','signin')) ?>">Sign In</a>
 	<a role="button" class="btn-outline theme-inverse rounded-pill" href="<?= e(url('account','signup')) ?>">Sign Up</a>
+</div>
 </div>

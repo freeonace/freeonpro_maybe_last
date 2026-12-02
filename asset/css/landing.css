@@ -1,4 +1,4 @@
-body.landing-page {
+body.landing-page, body.account {
 	background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg-body) 50%, transparent), var(--bg-body) 100%), radial-gradient(ellipse at top left, 
 		color-mix(in srgb, var(--accent) 25%, transparent), transparent 50%), radial-gradient(ellipse at top right, 
 		color-mix(in srgb, var(--navbar-bg) 25%, transparent), transparent 50%), radial-gradient(ellipse at center right, 
@@ -7,20 +7,27 @@ body.landing-page {
 	min-height: 100vh;
 }
 
-body.landing-page {
+.landing-page {
 	display: flex;
-	justify-content: center;
 	align-items: center;
-	text-align: center;
-	padding-inline: 1rem;
-	padding-block: 3rem;
+	justify-content: center;
+	box-sizing: border-box;
 }
 
-.landing-page main {
+.landing-page > main {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}
+
+.landing-home {
+	padding-block: 3rem;
+	padding-inline: 1rem;
 	gap: 1rem;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	text-align: center;
 
 	.landing-border {
 		color: var(--bs-fg-2);
@@ -49,6 +56,18 @@ body.landing-page {
 		border-radius: 15% 100% 100% 15%;
 		background-image: linear-gradient(to left, var(--bs-fg-4), var(--bs-fg-2));
 	}
+
+	@media ( width < 768px ) {
+		.landing-border {
+			padding-block: .75rem;
+		}
+	}
+
+	@media ( width >= 768px ) {
+		.landing-border {
+			padding-block: 1rem;
+		}
+	}
 }
 
 .landing-menu {
@@ -60,6 +79,11 @@ body.landing-page {
 
 	@media ( width < 768px) {
 		grid-template-columns: repeat(2, 1fr);
+		padding-block: .75rem;
+	}
+
+	@media ( width >= 768px ) {
+		padding-block: 1rem;
 	}
 }
 
@@ -121,14 +145,52 @@ body.landing-page {
 	}
 }
 
-@media ( width >= 768px ) {
-	.landing-border, .landing-menu {
-		padding-block: 1rem;
-	}
+.account main{
+	display: flex;
+	min-height: 100dvh;
+}
+
+.sign-header {
+	flex: 0 0 auto;
+	padding: 1.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.signin-card, .signup-card {
+	flex: 1 1 auto;
+	background-color: var(--navbar-col);
+	display: flex;
+	color: var(--body-sub);
+	box-sizing: border-box;
+	padding: 1.5rem;
 }
 
 @media ( width < 768px ) {
-	.landing-border, .landing-menu {
-		padding-block: .25rem;
+	.account main {
+		flex-direction: column;
+	}
+
+	.signin-card, .signup-card {
+		border-start-start-radius: var(--bs-radius-9);
+		border-start-end-radius: var(--bs-radius-9);
+	}
+}
+
+@media ( width >= 768px ) {
+	.account main {
+		flex-direction: row;
+	}
+
+	.sign-header {
+		max-width: 50rem;
+		flex-direction: column;
+		row-gap: 1rem;
+	}
+
+	.signin-card, .signup-card {
+		border-start-start-radius: var(--bs-radius-9);
+		border-end-start-radius: var(--bs-radius-9);
 	}
 }

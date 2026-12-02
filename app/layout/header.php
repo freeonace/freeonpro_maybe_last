@@ -46,7 +46,7 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 		<a role="button" class="nav-user">
 			<span class="material-symbols-outlined">account_circle</span>
 		</a>
-		<ul class="nav nav-menu">
+		<ul class="nav-menu">
 		<?php foreach ($subs as $key => $label): $on = ($key === $page); ?>
 			<li class="nav-item">
 				<a class="nav-link<?= $on ? ' active' : '' ?>"
