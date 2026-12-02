@@ -1,15 +1,15 @@
 <?php
 return [
 	'sections'	=> [
-		'home'			=> ['label' => 'SFC ONE', 'name' => 'One', 'icon' => 'home', 'group' => 'home'],
+		'home'			=> ['label' => 'Home', 'name' => 'One', 'icon' => 'home', 'group' => 'home'],
 
-		'nations'		=> ['label' => 'SFC NATIONS', 'name' => 'Nations' , 'icon' => 'flag_circle', 'group' => 'nations', 'comp' => 5],
+		'nations'		=> ['label' => 'Nations', 'name' => 'Nations' , 'icon' => 'flag_circle', 'group' => 'nations', 'comp' => 5],
 
-		'continental'	=> ['label' => 'SFC CONTINENTAL', 'name' => 'Continental', 'icon' => 'public', 'group' => 'competition', 'comp' => 1],
+		'continental'	=> ['label' => 'Continental', 'name' => 'Continental', 'icon' => 'public', 'group' => 'competition', 'comp' => 1],
 
-		'challenge'		=> ['label' => 'SFC CHALLENGE', 'name' => 'Challenge', 'icon' => 'globe', 'group' => 'competition', 'comp' => 2],
+		'challenge'		=> ['label' => 'Challenge', 'name' => 'Challenge', 'icon' => 'globe', 'group' => 'competition', 'comp' => 2],
 
-		'champions'		=> ['label' => 'SFC CHAMPIONS', 'name' => 'Champions', 'icon' => 'stars', 'group' => 'champions', 'comp' => 3],
+		'champions'		=> ['label' => 'Champions', 'name' => 'Champions', 'icon' => 'stars', 'group' => 'champions', 'comp' => 3],
 
 		// Users
 		'account'		=> ['label' => 'ACCOUNT', 'name' => 'Account', 'icon' => 'fa-user', 'group' => 'account', 'hidden' => true],
@@ -18,18 +18,18 @@ return [
 	],
 	'groups' => [
 		'home'		=> [
-			'about' => 'About', 'association' => 'Association', 'news' => 'News', 'store' => 'Store',
+			'about' => 'About', 'association' => 'Association', 'team' => 'Team', 'league' => 'League', 'fixture' => 'Fixture', 'player' => 'Player', 'transfer' => 'Transfer',
 		],
 
 		'nations'	=> [
-			'matches' => 'Matches', 'standings' => 'Standings', 'team-stats' => 'Team & Stats',
+			'matches' => 'Matches', 'standings' => 'Standings', 'team-stats' => 'Team & Stats', 'news' => 'News',
 		],
 
 		'competition'	=> [
-			'draw' => 'Draw', 'table' => 'Table', 'stats' => 'Stats', 'history' => 'History',
+			'draw' => 'Draw', 'table' => 'Table', 'team-stats' => 'Team & Stats', 'history' => 'History', 'news' => 'News',
 		],
 
-		'champions'		=> ['match' => 'Match', 'history' => 'History'],
+		'champions'		=> ['matches' => 'Matches', 'history' => 'History', 'about' => 'About'],
 
 		// Users
 		'account'	=> ['signin' => 'Sign In', 'signup' => 'Sign Up', 'signout' => 'Sign Out', 'icon' => 'Change Icon'],
@@ -39,10 +39,6 @@ return [
 	'args' => [
 	],
 
-	// Perubahan menu saat admin login (lihat menu_for_user() di data/users.php).
-	//   replace: timpa tampilan section; 'url' = section tujuan link (key section tetap, jadi alamat publiknya tidak berubah)
-	//   hide:    section yang disembunyikan dari sidebar, mis. ['world-cup']
-	//   groups:  sub-menu suatu group, mis. 'admin' => ['teams' => 'Teams'] (butuh pages/admin/teams.php)
 	'admin_menu' => [
 		'add' => [
 			'admin-team'   => ['label' => 'TEAMS',   'name' => 'Teams',   'icon' => 'fa-shield-halved', 'group' => 'admin-team'],

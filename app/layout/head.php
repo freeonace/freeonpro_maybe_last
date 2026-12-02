@@ -29,3 +29,4 @@
 
 <link rel="stylesheet" href="<?= asset('/css/default.css') ?>">
 <link rel="stylesheet" href="<?= asset('/css/landing.css') ?>">
+<link rel="stylesheet" href="<?= asset('/css/bootstrap_edit.css') ?>">

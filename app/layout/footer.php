@@ -17,8 +17,8 @@
 				</div>
 			</div>
 			<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-				<small><b>&copy;<?= site('since') ?>&ndash;<?= date('Y') ?> <?= e(site('name')).e(site('site')) ?></b>. All rights reserved.</small>
-				<small class="d-flex align-items-center gap-4">
+				<small class="md:order-1 order-2"><b>&copy;<?= site('since') ?>&ndash;<?= date('Y') ?> <?= e(site('name')).e(site('site')) ?></b>. All rights reserved.</small>
+				<small class="d-flex flex-wrap align-items-center gap-4 md:order-2 order-1">
 					<a href="<?= e(home_url()) ?>">Home</a>
 					<a href="">Privacy Policies</a>
 					<a href="">Terms & Conditions</a>
@@ -38,7 +38,7 @@
 			href="<?= url($to) ?>">
 			<div class="d-flex align-items-center flex-column">
 				<span class="material-symbols-outlined"><?= e($sec['icon']) ?></span>
-				<span class="footnav-menu-item"><?= e($sec['name']) ?></span>
+				<span class="footnav-menu-item"><?= e($sec['label']) ?></span>
 			</div>
 		</a>
 	<?php endforeach; ?>

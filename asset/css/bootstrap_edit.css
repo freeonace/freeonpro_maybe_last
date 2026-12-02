@@ -1,0 +1,11 @@
+:root {
+	--bs-primary-base: var(--accent);
+	--bs-primary-fg: light-dark(var(--accent-600),var(--accent-400));
+	--bs-primary-fg-emphasis: light-dark(var(--accent-800),var(--accent-200));
+	--bs-primary-bg: var(--accent);
+	--bs-primary-bg-subtle: light-dark(var(--accent-100),var(--accent-900));
+	--bs-primary-bg-muted: light-dark(var(--accent-200),var(--accent-800));
+	--bs-primary-border: light-dark(var(--accent-300),var(--accent-600));
+	--bs-primary-focus-ring: light-dark(color-mix(in oklch, var(--accent) 50%, var(--bs-bg-body)),color-mix(in oklch, var(--accent) 75%, var(--bs-bg-body)));
+	--bs-primary-contrast: var(--bs-white);
+}

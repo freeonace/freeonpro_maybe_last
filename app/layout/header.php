@@ -59,12 +59,13 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 </nav>
 <div class="navigation-toggle" style="--nav-toggle-height: 0;">
 	<ul class="nav-toggle-menu">
+	<?php foreach ($subs as $key => $label): $on = ($key === $page); ?>
 		<li class="nav-toggle-item">
-			<a class="nav-toggle-link active" href="">A</a>
+			<a class="nav-toggle-link<?= $on ? ' active' : '' ?>"
+				<?= $on ? 'aria-current="page"' : '' ?>
+				href="<?= url($section, $key) ?>"><?= e($label) ?></a>
 		</li>
-		<li class="nav-toggle-item">
-			<a class="nav-toggle-link" href="">A</a>
-		</li>
+	<?php endforeach; ?>
 	</ul>
 	<div class="nav-btn-menu">
 		<a class="nav-btn-search">

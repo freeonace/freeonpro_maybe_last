@@ -25,6 +25,6 @@
 			'section' => $section, 'page' => $page, 'group' => $group,
 			'args'    => $args,
 			'file'    => $file,
-			'title'   => $menu['sections'][$section]['name'] . ($page ? ' - ' . $subs[$page] : ''),
+			'title'   => $menu['sections'][$section]['label'] . ($page ? ' - ' . $subs[$page] : ''),
 		];
 	}
