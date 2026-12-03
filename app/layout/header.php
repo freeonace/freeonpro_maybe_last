@@ -6,7 +6,7 @@ $brandSec = $menu['sections'][$brandKey];
 $brandTo  = $brandSec['url'] ?? $brandKey;
 ?>
 
-<header class="navigation-widget">
+<nav class="navigation-widget">
 	<div class="lg:container">
 		<div class="navigation-ref">
 		<?php foreach ($menu['sections'] as $key => $sec):
@@ -16,45 +16,56 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 			<a class="nav-ref<?= $on ? ' active' : '' ?>"
 				<?= $on ? 'aria-current="' . ($page === null ? 'page' : 'true') . '"' : '' ?>
 				href="<?= url($to) ?>"
-				title="<?= e($sec['label']) ?>">
+				title="SFC <?= e($sec['name']) ?>">
 				<span class="material-symbols-outlined"><?= e($sec['icon']) ?></span>
+				<span class="nav-ref-title"><?= e($sec['brand']) ?></span>
 			</a>
 		<?php endforeach; ?>
 		</div>
-		<div class="navigation-settings">
-			<a class="btn-search">
-				<span class="material-symbols-outlined">search</span>
-			</a>
-			<a class="btn-setting">
-				<span class="material-symbols-outlined">settings</span>
-			</a>
-			<a class="btn-user" href="<?= e(url('account','signin')) ?>">
+	</div>
+</nav>
+<nav class="navigation-menu">
+	<div class="lg:container">
+		<div class="md:none nav-menu-toggle">
+			<button type="button" class="nav-toggle">
+				<span class="material-symbols-outlined">menu</span>
+			</button>
+		</div>
+		<div class="nav-menu-brand">
+			<a class="brand" data-assocs="<?= e(site('name')) ?>"
+				data-menu="<?= e(strtolower($brandSec['name'])) ?>"
+				aria-label="<?= e(site('name')).e(strtolower($brandSec['name'])) ?>"
+				href="<?= e(url($brandTo)) ?>"></a>
+		</div>
+		<div class="md:none nav-menu-users">
+			<a role="button" class="nav-user">
 				<span class="material-symbols-outlined">account_circle</span>
 			</a>
 		</div>
-	</div>
-</header>
-<nav class="navigation-menu">
-	<div class="lg:container">
-		<button type="button" class="nav-toggle">
-			<span class="material-symbols-outlined">menu</span>
-		</button>
-		<a class="brand" data-assocs="<?= e(site('name')) ?>"
-			data-menu="<?= e(strtolower($brandSec['name'])) ?>"
-			aria-label="<?= e(site('name')).e(strtolower($brandSec['name'])) ?>"
-			href="<?= e(url($brandTo)) ?>"></a>
-		<a role="button" class="nav-user">
-			<span class="material-symbols-outlined">account_circle</span>
-		</a>
-		<ul class="nav-menu">
-		<?php foreach ($subs as $key => $label): $on = ($key === $page); ?>
-			<li class="nav-item">
-				<a class="nav-link<?= $on ? ' active' : '' ?>"
-					<?= $on ? 'aria-current="page"' : '' ?>
-					href="<?= url($section, $key) ?>"><?= e($label) ?></a>
-			</li>
-		<?php endforeach; ?>
-		</ul>
+		<div class="nav-menu-link">
+			<ul class="nav-menu">
+			<?php foreach ($subs as $key => $label): $on = ($key === $page); ?>
+				<li class="nav-item">
+					<a class="nav-link<?= $on ? ' active' : '' ?>"
+						<?= $on ? 'aria-current="page"' : '' ?>
+						href="<?= url($section, $key) ?>"><?= e($label) ?></a>
+				</li>
+			<?php endforeach; ?>
+			</ul>
+		</div>
+		<div class="nav-menu-widget">
+			<div class="navigation-settings">
+				<a class="btn-search">
+					<span class="material-symbols-outlined">search</span>
+				</a>
+				<a class="btn-setting">
+					<span class="material-symbols-outlined">settings</span>
+				</a>
+				<a class="btn-user" href="<?= e(url('account','signin')) ?>">
+					<span class="material-symbols-outlined">account_circle</span>
+				</a>
+			</div>
+		</div>
 	</div>
 </nav>
 <div class="navigation-toggle" style="--nav-toggle-height: 0;">

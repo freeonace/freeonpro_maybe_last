@@ -19,7 +19,7 @@
 	$on = ($to === $section); ?>
 	<a class="landing-card" href="<?= url($to) ?>">
 		<span class="material-symbols-outlined symbol"><?= e($sec['icon']) ?></span>
-		<span class="menu-name"><?= e($sec['name']) ?></span>
+		<span class="menu-name"><?= e($sec['label']) ?></span>
 		<div class="menu-subs">
 		<?php $totalSubs = count($subs); $i = 0; foreach ($subs as $subKey => $label): ?>
 			<small class="fg-2"><?= e($label) ?><?= ++$i < $totalSubs ? ',' : '.' ?></small>

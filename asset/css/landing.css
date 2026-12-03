@@ -174,9 +174,14 @@ body.landing-page, body.account {
 		flex-direction: column;
 	}
 
-	.signin-card, .signup-card {
+	.signin-card {
 		border-start-start-radius: var(--bs-radius-9);
 		border-start-end-radius: var(--bs-radius-9);
+	}
+
+	.signup-card {
+		border-end-end-radius: var(--bs-radius-9);
+		border-end-start-radius: var(--bs-radius-9);
 	}
 }
 
@@ -189,8 +194,13 @@ body.landing-page, body.account {
 		max-width: 50rem;
 	}
 
-	.signin-card, .signup-card {
+	.signin-card {
 		border-start-start-radius: var(--bs-radius-9);
 		border-end-start-radius: var(--bs-radius-9);
+	}
+
+	.signup-card {
+		border-end-end-radius: var(--bs-radius-9);
+		border-start-end-radius: var(--bs-radius-9);
 	}
 }

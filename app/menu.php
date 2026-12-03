@@ -1,15 +1,15 @@
 <?php
 return [
 	'sections'	=> [
-		'home'			=> ['label' => 'Home', 'name' => 'One', 'icon' => 'home', 'group' => 'home'],
+		'home'			=> ['label' => 'Home', 'name' => 'One', 'brand' => 'One', 'icon' => 'home', 'group' => 'home'],
 
-		'nations'		=> ['label' => 'Nations', 'name' => 'Nations' , 'icon' => 'flag_circle', 'group' => 'nations', 'comp' => 5],
+		'nations'		=> ['label' => 'Nations', 'name' => 'Nations', 'brand' => 'Nat', 'icon' => 'flag_circle', 'group' => 'nations', 'comp' => 5],
 
-		'continental'	=> ['label' => 'Continental', 'name' => 'Continental', 'icon' => 'public', 'group' => 'competition', 'comp' => 1],
+		'continental'	=> ['label' => 'Continental', 'name' => 'Continental', 'brand' => 'Cnt', 'icon' => 'public', 'group' => 'competition', 'comp' => 1],
 
-		'challenge'		=> ['label' => 'Challenge', 'name' => 'Challenge', 'icon' => 'globe', 'group' => 'competition', 'comp' => 2],
+		'challenge'		=> ['label' => 'Challenge', 'name' => 'Challenge', 'brand' => 'Chl', 'icon' => 'globe', 'group' => 'competition', 'comp' => 2],
 
-		'champions'		=> ['label' => 'Champions', 'name' => 'Champions', 'icon' => 'stars', 'group' => 'champions', 'comp' => 3],
+		'champions'		=> ['label' => 'Champions', 'name' => 'Champions', 'brand' => 'Chm', 'icon' => 'stars', 'group' => 'champions', 'comp' => 3],
 
 		// Users
 		'account'		=> ['label' => 'ACCOUNT', 'name' => 'Account', 'icon' => 'fa-user', 'group' => 'account', 'hidden' => true],
