@@ -22,6 +22,10 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 				</a>
 			<?php endforeach; ?>
 			</div>
+			<a class="btn-user" href="<?= e(url('account','signin')) ?>" role="button">
+				<span class="btn-user-name">Sign In</span>
+				<span class="material-symbols-outlined">account_circle</span>
+			</a>
 		</div>
 	</nav>
 	<nav class="navigation-menu">
@@ -58,12 +62,6 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 					<a class="btn-search">
 						<span class="material-symbols-outlined">search</span>
 					</a>
-					<a class="btn-setting">
-						<span class="material-symbols-outlined">settings</span>
-					</a>
-					<a class="btn-user" href="<?= e(url('account','signin')) ?>">
-						<span class="material-symbols-outlined">account_circle</span>
-					</a>
 					<div class="theme-toggle" aria-label="Theme toggle">
 						<button type="button" class="theme-toggle-btn" aria-expanded="false">
 							<span>Theme</span>
@@ -89,17 +87,21 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 			</li>
 		<?php endforeach; ?>
 		</ul>
-		<div class="nav-btn-menu">
+		<div class="nav-theme-toggle" aria-label="Theme toggle">
+			<div class="d-flex flex-column gap-3">
+				<span class="nav-theme-label">Theme</span>
+				<div id="theme-menu" class="d-grid" style="grid-template-columns: repeat(3, 1fr); gap: .25rem;">
+					<button data-theme-value="light">Light</button>
+					<button data-theme-value="dark">Dark</button>
+					<button data-theme-value="system">System</button>
+				</div>
+			</div>
+		</div>
+		<div class="nav-toggle-widget">
 			<a class="nav-btn-search">
 				<div class="d-flex align-items-center gap-3">
 					<span>Search</span>
 					<span class="material-symbols-outlined">search</span>
-				</div>
-			</a>
-			<a class="nav-btn-setting">
-				<div class="d-flex align-items-center gap-3">
-					<span>Setting</span>
-					<span class="material-symbols-outlined">settings</span>
 				</div>
 			</a>
 		</div>
