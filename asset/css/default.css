@@ -110,6 +110,10 @@ html.nav-open {
 	user-select: none;
 }
 
+.header-content {
+	display: contents;
+}
+
 /* Navigation */
 .navigation-widget {
 	padding-block: .5rem;
@@ -330,7 +334,7 @@ html.nav-open {
 	overscroll-behavior: contain;
 	transition: height .5s ease;
 	background-color: var(--navbar-bg);
-	overflow: auto;
+	overflow: hidden;
 	height: var(--nav-toggle-height);
 	display: flex;
 	flex-direction: column;
@@ -389,7 +393,7 @@ html.nav-open {
 
 	.nav-btn-setting, .nav-toggle-link, .nav-btn-search {
 		padding-block: 1rem;
-		padding-inline: .5rem;
+		padding-inline: 1rem;
 	}
 
 	@media ( width >= 768px ) {
@@ -441,7 +445,84 @@ html.nav-open {
 	padding: 0;
 }
 
+.theme-toggle {
+	position: relative;
+	display: inline-block;
+}
+
+.theme-toggle-btn {
+	display: flex;
+	justify-content: center;
+	outline: none;
+	border: solid 1px transparent;
+	background-color: transparent;
+	gap: .15rem;
+	border-start-start-radius: 5px;
+	border-start-end-radius: 5px;
+	padding: .15rem 1rem;
+	color: var(--navbar-link);
+	transition: color .2s ease-in-out;
+
+	&:hover {
+		color: var(--navbar-col);
+	}
+
+	&[aria-expanded="true"] {
+		border: solid 1px var(--navbar-col);
+		border-bottom-color: transparent;
+		background-color: var(--navbar-bg);
+		color: var(--navbar-col);
+	}
+
+	&[aria-expanded="true"] .caretBtn {
+		transform: rotate(180deg);
+	}
+}
+
+.caretBtn {
+	transition: transform .2s ease-in-out;
+}
+
+.theme-toggle-menu {
+	position: absolute;
+	top: 100%;
+	inset-inline: 0;
+	z-index: 1100;
+	padding: .25rem;
+	background-color: var(--navbar-bg);
+	border: 1px solid var(--navbar-col);
+	border-top: 0;
+	border-end-start-radius: 5px;
+	border-end-end-radius: 5px;
+
+	button {
+		display: block;
+		width: 100%;
+		padding: .25rem .5rem;
+		text-align: start;
+		border: 0;
+		outline: none;
+		background-color: transparent;
+		color: var(--navbar-link);
+		transition: background-color .2s ease-in-out, color .2s ease-in-out;
+
+		&:hover, &:focus-visible {
+			background-color: color-mix(in srgb, black 20%, var(--navbar-bg));
+			color: var(--navbar-col);
+		}
+
+		&.active {
+			background-color: var(--accent);
+			color: var(--body-sub);
+		}
+	}
+}
+
 /* Footer */
+.footer-content {
+	display: contents;
+}
+
 .footer {
 	background-color: var(--navbar-footer-bg);
 

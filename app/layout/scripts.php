@@ -109,3 +109,34 @@
 		});
 	});
 </script>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const wrap = document.querySelector('.theme-toggle');
+		if (!wrap) return;
+
+		const btn   = wrap.querySelector('.theme-toggle-btn');
+		const panel = wrap.querySelector('.theme-toggle-menu');
+
+		function setOpen(open) {
+			btn.setAttribute('aria-expanded', String(open));
+			panel.hidden = !open;
+		}
+
+		btn.addEventListener('click', () => {
+			setOpen(btn.getAttribute('aria-expanded') !== 'true');
+		});
+
+		panel.addEventListener('click', (e) => {
+			if (e.target.closest('button')) setOpen(false);
+		});
+
+		document.addEventListener('click', (e) => {
+			if (!wrap.contains(e.target)) setOpen(false);
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') { setOpen(false); btn.focus(); }
+		});
+	});
+</script>
