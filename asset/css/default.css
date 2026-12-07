@@ -1,8 +1,8 @@
 /*@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&family=Manrope:wght@200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');*/
 :root, :host {
-	--primary-col: light-dark(#70532F, #E8C16E);
-	--body-col: light-dark(#F8F6F1, #171916);
-	--navbar-col: light-dark(#352D24, #F0F0E8);
+	--primary-col: light-dark(#873544, #E79CB4);
+	--body-col: light-dark(#F4EBEA, #1B1519);
+	--navbar-col: light-dark(#30252D, #EFE2DE);
 	--text-col: light-dark(#0F0F0F, #F5F5F5);
 	--text-sub: light-dark(#F5F5F5, #0F0F0F);
 
@@ -723,12 +723,11 @@ html.nav-open {
 		outline: none;
 		padding: .25rem 1rem;
 		border: solid transparent 1.5px;
-		transition: background-color .15s ease-in-out, color .15s ease-in-out;
+		transition: border-color .15s ease-in-out;
 	}
 
 	.nav-link:hover, .nav-link.active, .nav-link:active, .nav-link:focus, .nav-link:focus-visible {
-		background-color: var(--accent);
-		color: var(--text-sub);
+		border-color: var(--accent);
 	}
 
 	@media ( width < 1024px ) {
@@ -744,8 +743,96 @@ html.nav-open {
 .team-list-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-	row-gap: .75rem;
-	column-gap: .5rem;
+	grid-auto-rows: 1fr;
+	row-gap: 1rem;
+	column-gap: .75rem;
+}
+
+.team-list-layout {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+
+	.pagination .page-link {
+		border-color: currentColor;
+	}
+}
+
+.team-list-card {
+	height: 100%;
+	border: solid 1px;
+	display: flex;
+	flex-direction: column;
+	border-radius: 5px;
+	text-decoration: none;
+	transition: box-shadow .25s ease-in-out;
+	outline: none;
+
+	.team-list-body {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+		width: 100%;
+		gap: 1rem;
+		padding-block: 1rem;
+		padding-inline: .25rem;
+	}
+
+	.team-list-img {
+		width: 7.5rem;
+		aspect-ratio: 1;
+	}
+
+	.team-list-name {
+		font-weight: 500;
+		font-size: 1.25rem;
+	}
+
+	.team-list-location {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.team-list-stade, .team-list-city {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		gap: .15rem;
+
+		.material-symbols-outlined {
+			font-size: 1.15rem;
+		}
+	}
+
+	.team-list-bottom {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin-top: auto;
+		border-top: solid 1px;
+		width: 100%;
+
+		.team-list-bottom-1, .team-list-bottom-2 {
+			min-width: 0;
+			padding: .5rem;
+			word-wrap: break-word; 
+			overflow-wrap: break-word;
+			align-content: center;
+		}
+
+		.team-list-bottom-1 {
+			border-right: 1px solid
+		}
+	}
+
+	&:hover, &:focus-visible, &:focus {
+		box-shadow: 0 0 .5rem var(--bs-white);
+
+		.team-list-bottom-1 span {
+			text-decoration: underline;
+		}
+	}
 }
 
 /* Footer */
