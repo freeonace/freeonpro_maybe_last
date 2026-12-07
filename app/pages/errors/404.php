@@ -1,5 +1,5 @@
 <?php // app/pages/errors/404.php ?>
-<div class="d-flex flex-column align-items-center m-5">
+<div class="d-flex flex-column align-items-center m-5" style="padding-block: 10rem;">
 	<div class="py-9">
 		<div class="text-center mb-9">
 			<span class="material-symbols-outlined" style="font-size: 150px; color: grey;">warning</span>

@@ -16,16 +16,22 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 				<a class="nav-ref<?= $on ? ' active' : '' ?>"
 					<?= $on ? 'aria-current="' . ($page === null ? 'page' : 'true') . '"' : '' ?>
 					href="<?= url($to) ?>"
-					title="SFC <?= e($sec['name']) ?>">
+					data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="SFC <?= e($sec['name']) ?>">
 					<span class="material-symbols-outlined"><?= e($sec['icon']) ?></span>
 					<span class="nav-ref-title"><?= e($sec['brand']) ?></span>
 				</a>
 			<?php endforeach; ?>
 			</div>
-			<a class="btn-user" href="<?= e(url('account','signin')) ?>" role="button">
-				<span class="btn-user-name">Sign In</span>
-				<span class="material-symbols-outlined">account_circle</span>
-			</a>
+			<div class="d-flex align-items-center gap-5">
+				<a class="store-link" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Coming Soon">
+					<span class="material-symbols-outlined">shopping_bag</span>
+					<span class="store-text">Store</span>
+				</a>
+				<a class="btn-user" href="<?= e(url('account','signin')) ?>" role="button">
+					<span class="btn-user-name">Sign In</span>
+					<span class="material-symbols-outlined">account_circle</span>
+				</a>
+			</div>
 		</div>
 	</nav>
 	<nav class="navigation-menu">
@@ -42,7 +48,7 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 					href="<?= e(url($brandTo)) ?>"></a>
 			</div>
 			<div class="md:none nav-menu-users">
-				<a role="button" class="nav-user">
+				<a role="button" class="nav-user" href="<?= e(url('account','signin')) ?>">
 					<span class="material-symbols-outlined">account_circle</span>
 				</a>
 			</div>
@@ -59,9 +65,6 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 			</div>
 			<div class="nav-menu-widget">
 				<div class="navigation-settings">
-					<a class="btn-search">
-						<span class="material-symbols-outlined">search</span>
-					</a>
 					<div class="theme-toggle" aria-label="Theme toggle">
 						<button type="button" class="theme-toggle-btn" aria-expanded="false">
 							<span>Theme</span>

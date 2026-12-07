@@ -8,7 +8,7 @@
 							data-menu="<?= e(strtolower($brandSec['name'])) ?>"
 							aria-label="<?= e(site('name')).e(strtolower($brandSec['name'])) ?>"
 							href="<?= e(url($brandTo)) ?>"></a>
-						<small><?= e(site('assoc')) ?> &middot; Official Website</small>
+						<small><?= e(site('long')) ?> &middot; Official Website</small>
 					</div>
 					<div class="footer-social">
 						<i class="fa-brands fa-instagram"></i>

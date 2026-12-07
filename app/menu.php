@@ -26,7 +26,7 @@ return [
 		],
 
 		'competition'	=> [
-			'draw' => 'Draw', 'table' => 'Table', 'team-stats' => 'Team & Stats', 'history' => 'History', 'news' => 'News',
+			'matches' => 'Matches', 'standings' => 'Standings', 'team-stats' => 'Team & Stats', 'history' => 'History', 'news' => 'News',
 		],
 
 		'champions'		=> ['matches' => 'Matches', 'history' => 'History', 'news' => 'News',],
@@ -37,28 +37,5 @@ return [
 	],
 	
 	'args' => [
-	],
-
-	'admin_menu' => [
-		'add' => [
-			'admin-team'   => ['label' => 'TEAMS',   'name' => 'Teams',   'icon' => 'fa-shield-halved', 'group' => 'admin-team'],
-
-			'admin-player' => ['label' => 'PLAYERS', 'name' => 'Players', 'icon' => 'fa-user-gear', 'group' => 'admin-player'],
-
-			'admin-fixture' => ['label' => 'FIXTURES', 'name' => 'Fixtures', 'icon' => 'fa-calendar', 'group' => 'admin-fixture'],
-
-			'admin-competition' => ['label' => 'COMPETITIONS', 'name' => 'Competitions', 'icon' => 'fa-people-group', 'group' => 'admin-competition'],
-
-			'admin-transfer' => ['label' => 'TRANSFERS', 'name' => 'Transfers', 'icon' => 'fa-handshake', 'group' => 'admin-transfer'],
-		],
-		'replace' => [
-			'home' => ['label' => 'ADMIN', 'name' => 'Admin', 'icon' => 'fa-user-group', 'url' => 'admin'],
-		],
-		'hide'    => ['home', 'nations', 'continental', 'challenge', 'champions'],
-		'groups'  => [
-			'admin' => [
-				'dashboard' => 'Dashboard', 'users' => 'Users', 'chat' => 'Chat',
-			],
-		],
 	],
 ];
