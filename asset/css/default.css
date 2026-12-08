@@ -1,10 +1,10 @@
 /*@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&family=Manrope:wght@200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');*/
 :root, :host {
-	--primary-col: light-dark(#A64E3B, #A9E34B);
+	--primary-col: light-dark(#A21CAF, #A9E34B);
 	/*--body-col: light-dark(#F5EFEB, #161A12);*/
 
 	--body-col: light-dark(
-		color-mix(in srgb, white 95%, var(--primary-col)),
+		color-mix(in srgb, white 97.5%, var(--primary-col)),
 		color-mix(in srgb, black 92.5%, var(--primary-col))
 	);
 
@@ -17,11 +17,11 @@
 
 	--navbar-bg: light-dark(
 		color-mix(in srgb, white 75%, var(--body-col)),
-		color-mix(in srgb, darkslategray 7.5%, var(--body-col))
+		color-mix(in srgb, gray 10%, var(--body-col))
 	);
 	--navbar-widget-bg: light-dark(
 		color-mix(in srgb, white 25%, var(--body-col)),
-		color-mix(in srgb, black 25%, var(--body-col))
+		color-mix(in srgb, darkslategray 5%, var(--body-col))
 	);
 	--navbar-footer-bg: light-dark(
 		color-mix(in srgb, white 50%, var(--body-col)),
@@ -40,7 +40,7 @@
 
 	--card-bg: light-dark(
 		color-mix(in srgb, var(--bg-body) 50%, white),
-		color-mix(in srgb, var(--bg-body) 50%, black)
+		color-mix(in srgb, var(--bg-body) 75%, black)
 	);
 
 	--bg-body: var(--body-col);
@@ -112,11 +112,11 @@
 }
 
 [data-theme="challenge"] {
-	--primary-col: light-dark(#657D2D, #A5BB50);
+	--primary-col: light-dark(#7C5826, #C9A66B);
 
 	--body-col: light-dark(
 		color-mix(in srgb, white 75%, var(--primary-col)),
-		color-mix(in srgb, black 85%, var(--primary-col))
+		color-mix(in srgb, black 90%, var(--primary-col))
 	);
 
 	--navbar-col: light-dark(
@@ -183,6 +183,34 @@ html.nav-open {
 		color-mix(in srgb, darkblue 15%, transparent),
 		color-mix(in srgb, lightblue 15%, transparent)
 	);
+}
+
+/* Logo */
+.logo-sm {
+	width: 1.5rem;
+	aspect-ratio: 1/1;
+}
+
+.logo-md {
+	width: 3rem;
+	aspect-ratio: 1/1;
+}
+
+.logo-lg {
+	width: 4.5rem;
+	aspect-ratio: 1/1;
+}
+
+.flag-sm {
+	width: 1rem;
+}
+
+.flag-md {
+	width: 2rem;
+}
+
+.flag-lg {
+	width: 3rem;
 }
 
 /* Layout */
@@ -926,6 +954,79 @@ html.nav-open {
 
 		.team-list-bottom-1 span {
 			text-decoration: underline;
+		}
+	}
+}
+
+/* League */
+.league-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.league-list-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	grid-auto-rows: 1fr;
+	align-items: center;
+	gap: 1rem;
+
+	.league-card {
+		text-decoration: none;
+		text-align: center;
+		border: solid 1px;
+		border-radius: 5px;
+		display: grid;
+		place-items: center;
+		padding: 1rem;
+		gap: 1rem;
+
+		.league-img {
+			width: 7.5rem;
+			aspect-ratio: 1/1;
+			object-fit: cover;
+		}
+	}
+}
+
+.league-list-group {
+	list-style: none;
+	padding-inline-start: 0;
+
+	.league-list-item {
+		border: solid currentColor;
+		border-width: 0 0 1px;
+
+		&:last-child {
+			border-block-end-width: 0;
+		}
+	}
+
+	.league-list-card {
+		display: grid;
+		grid-template-columns: 1fr 3fr;
+		gap: .75rem;
+		padding: .75rem;
+		align-items: center;
+
+		.league-list-name {
+			display: flex;
+			align-items: center;
+			gap: .5rem;
+		}
+
+		.league-list-link {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: .75rem;
+		}
+
+		@media ( width < 768px ) {
+			display: flex;
+			flex-direction: column;
+			align-items: start;
 		}
 	}
 }

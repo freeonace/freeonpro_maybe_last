@@ -1,3 +1,2 @@
-<div style="padding-block: 30rem;">
-	<span>A</span>
-</div>
+<?php // app/pages/home/league.php
+require __DIR__ . '/league/' . ($args ? 'detail' : 'list') . '.php';
