@@ -1,8 +1,17 @@
 /*@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&family=Manrope:wght@200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');*/
 :root, :host {
-	--primary-col: light-dark(#873544, #E79CB4);
-	--body-col: light-dark(#F4EBEA, #1B1519);
-	--navbar-col: light-dark(#30252D, #EFE2DE);
+	--primary-col: light-dark(#A64E3B, #A9E34B);
+	/*--body-col: light-dark(#F5EFEB, #161A12);*/
+
+	--body-col: light-dark(
+		color-mix(in srgb, white 95%, var(--primary-col)),
+		color-mix(in srgb, black 92.5%, var(--primary-col))
+	);
+
+	--navbar-col: light-dark(
+		color-mix(in srgb, black 75%, var(--primary-col)),
+		color-mix(in srgb, white 90%, var(--primary-col))
+	);
 	--text-col: light-dark(#0F0F0F, #F5F5F5);
 	--text-sub: light-dark(#F5F5F5, #0F0F0F);
 
@@ -66,34 +75,72 @@
 	color-scheme: dark;
 }
 
+/*[data-theme="nations"], [data-theme="continental"], [data-theme="challenge"], [data-theme="champions"] {}*/
+
 [data-theme="nations"] {
 	--primary-col: light-dark(#2457C5, #4F8FE8);
-	--body-col: light-dark(#EBEFF5, #061226);
-	--navbar-col: light-dark(#152A4A, #B9D5FF);
+
+	--body-col: light-dark(
+		color-mix(in srgb, white 90%, var(--primary-col)),
+		color-mix(in srgb, black 87.5%, var(--primary-col))
+	);
+
+	--navbar-col: light-dark(
+		color-mix(in srgb, black 60%, var(--primary-col)),
+		color-mix(in srgb, white 70%, var(--primary-col))
+	);
+
 	--text-sub: light-dark(#ffffff, #000000);
 	--text-col: light-dark(#000000, #ffffff);
 }
 
 [data-theme="continental"] {
 	--primary-col: light-dark(#6245C5, #9B85F2);
-	--body-col: light-dark(#F1EDFA, #1D1430);
-	--navbar-col: light-dark(#251D49, #D5CBFF);
+
+	--body-col: light-dark(
+		color-mix(in srgb, white 92.5%, var(--primary-col)),
+		color-mix(in srgb, black 90%, var(--primary-col))
+	);
+
+	--navbar-col: light-dark(
+		color-mix(in srgb, black 65%, var(--primary-col)),
+		color-mix(in srgb, white 80%, var(--primary-col))
+	);
+
 	--text-sub: light-dark(#ffffff, #000000);
 	--text-col: light-dark(#000000, #ffffff);
 }
 
 [data-theme="challenge"] {
 	--primary-col: light-dark(#657D2D, #A5BB50);
-	--body-col: light-dark(#F4F7E9, #151c0d);
-	--navbar-col: light-dark(#2F3823, #DCE6B4);
+
+	--body-col: light-dark(
+		color-mix(in srgb, white 75%, var(--primary-col)),
+		color-mix(in srgb, black 85%, var(--primary-col))
+	);
+
+	--navbar-col: light-dark(
+		color-mix(in srgb, black 50%, var(--primary-col)),
+		color-mix(in srgb, white 50%, var(--primary-col))
+	);
+
 	--text-sub: light-dark(#ffffff, #000000);
 	--text-col: light-dark(#000000, #ffffff);
 }
 
 [data-theme="champions"] {
 	--primary-col: light-dark(#699BB1, #A9D0DF);
-	--body-col: light-dark(#F2F8FA, #101D24);
-	--navbar-col: light-dark(#1D3440, #E3F3F8);
+
+	--body-col: light-dark(
+		color-mix(in srgb, white 80%, var(--primary-col)),
+		color-mix(in srgb, black 90%, var(--primary-col))
+	);
+
+	--navbar-col: light-dark(
+		color-mix(in srgb, black 75%, var(--primary-col)),
+		color-mix(in srgb, white 50%, var(--primary-col))
+	);
+
 	--text-sub: light-dark(#ffffff, #000000);
 	--text-col: light-dark(#000000, #ffffff);
 }
