@@ -725,6 +725,43 @@ html.nav-open {
 }
 
 /* Content */
+.info-error {
+	text-align: center;
+	user-select: none;
+	color: light-dark(
+		color-mix(in srgb, var(--bg-body) 25%, gray),
+		color-mix(in srgb, var(--bg-body) 50%, gray)
+	);
+}
+
+.league-list-banner {
+	>.container, .lg\:container {
+		padding-block: 1rem;
+	}
+
+	.banner-title {
+		font-size: clamp(1.5rem,1.1rem + .75vw,1.75rem);
+		font-weight: 600;
+		color: var(--navbar-col);
+		position: relative;
+	}
+
+	.banner-title::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 2px;
+		border-radius: 50rem;
+		background-color: var(--accent);
+	}
+
+	.banner-subtitle {
+		color: var(--navbar-link);
+		padding-top: 1rem;
+	}
+}
 .team-list-banner {
 	background-color: var(--bs-bg-body);
 
@@ -810,8 +847,9 @@ html.nav-open {
 		border-radius: 25rem;
 		outline: none;
 		padding: .25rem 1rem;
-		border: solid transparent 1.5px;
+		border: solid 1.5px var(--bs-border-color);
 		transition: border-color .15s ease-in-out;
+		background-color: var(--card-bg);
 	}
 
 	.nav-link:hover, .nav-link.active, .nav-link:active, .nav-link:focus, .nav-link:focus-visible {
@@ -851,110 +889,6 @@ html.nav-open {
 	.pagination .page-link {
 		border-color: currentColor;
 		outline: none;
-	}
-}
-
-.team-list-card {
-	height: 100%;
-	border: solid 1px;
-	display: flex;
-	flex-direction: column;
-	border-radius: 5px;
-	text-decoration: none;
-	transition: box-shadow .25s ease-in-out;
-	outline: none;
-
-	.team-list-body {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-		width: 100%;
-		gap: 1rem;
-		padding-block: 1rem;
-		padding-inline: .25rem;
-
-		@media ( width < 576px ) {
-			flex-direction: row;
-			justify-content: flex-start;
-			padding-inline: 1rem;
-			align-items: flex-start;
-			gap: 2rem;
-		}
-	}
-
-	.team-list-img {
-		width: 7.5rem;
-		aspect-ratio: 1;
-
-		@media ( width < 576px ) {
-			width: 5rem;
-		}
-	}
-
-	.team-list-detail {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-
-		@media ( width < 576px ) {
-			gap: .5rem;
-		}
-	}
-
-	.team-list-name {
-		font-weight: 500;
-		font-size: 1.25rem;
-		line-height: 1;
-	}
-
-	.team-list-location {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.team-list-stade, .team-list-city {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: center;
-		gap: .15rem;
-
-		.material-symbols-outlined {
-			font-size: 1.15rem;
-		}
-
-		@media ( width < 576px ) {
-			justify-content: start;
-		}
-	}
-
-	.team-list-bottom {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		margin-top: auto;
-		border-top: solid 1px;
-		width: 100%;
-
-		.team-list-bottom-1, .team-list-bottom-2 {
-			min-width: 0;
-			padding: .5rem;
-			word-wrap: break-word; 
-			overflow-wrap: break-word;
-			align-content: center;
-		}
-
-		.team-list-bottom-1 {
-			border-right: 1px solid
-		}
-	}
-
-	&:hover, &:focus-visible, &:focus {
-		box-shadow: 0 0 .5rem var(--bs-white);
-
-		.team-list-bottom-1 span {
-			text-decoration: underline;
-		}
 	}
 }
 

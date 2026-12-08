@@ -1,6 +1,7 @@
 /app/conn.php
 /app/db.php
 /asset/img/team/
+/asset/img/bg/
 
 *.log
 *.tmp

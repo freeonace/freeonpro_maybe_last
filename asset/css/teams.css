@@ -1,0 +1,225 @@
+.team-list-card {
+	height: 100%;
+	border: solid 1px;
+	display: flex;
+	flex-direction: column;
+	border-radius: 5px;
+	text-decoration: none;
+	transition: box-shadow .25s ease-in-out;
+	outline: none;
+	overflow: hidden;
+
+	background-color: var(--team-color);
+	color: var(--team-fg);
+	border-color: var(--team-color-sub);
+
+	.team-list-body {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+		width: 100%;
+		gap: 1rem;
+		padding-block: 1rem;
+		padding-inline: .25rem;
+
+		@media ( width < 576px ) {
+			flex-direction: row;
+			justify-content: flex-start;
+			padding-inline: 1rem;
+			align-items: flex-start;
+		}
+	}
+
+	.team-list-img {
+		width: 7.5rem;
+		aspect-ratio: 1;
+		transition: transform .25s ease-in-out;
+
+		@media ( width < 576px ) {
+			width: 5rem;
+		}
+	}
+
+	.team-list-detail {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		min-width: 0;
+		max-width: 100%;
+
+		@media ( width < 576px ) {
+			gap: .5rem;
+		}
+	}
+
+	.team-list-name {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		line-height: 1;
+		font-weight: 600;
+		font-size: 1.25rem;
+
+		@media ( width < 576px ) {
+			text-align: start;
+			align-items: start;
+			justify-content: flex-start;
+		}
+
+		@media ( width >= 576px ) {
+			height: 2.5rem;
+		}
+	}
+
+	.team-list-location {
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		font-size: smaller;
+		width: 100%;
+		min-width: 0;
+
+		@media ( width < 576px ) {
+			align-items: flex-start;
+		}
+
+		@media ( width >= 576px ) {
+			height: 3rem;
+		}
+	}
+
+	.team-list-stade, .team-list-city {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		gap: .15rem;
+		line-height: 1.3;
+		max-width: 100%;
+
+		.material-symbols-outlined {
+			font-size: 1.15rem;
+			color: var(--team-color-sub);
+			flex-shrink: 0;
+		}
+
+		@media ( width < 576px ) {
+			justify-content: start;
+		}
+	}
+
+	.team-list-stade .stade-name {
+		min-width: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.team-list-bottom {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin-top: auto;
+		border-top: solid 1px;
+		width: 100%;
+		background-color: color-mix(in srgb, black 15%, var(--team-color));
+		border-color: var(--team-color-sub);
+
+		.team-list-bottom-1, .team-list-bottom-2 {
+			min-width: 0;
+			padding: .5rem;
+			word-wrap: break-word; 
+			overflow-wrap: break-word;
+			align-content: center;
+		}
+
+		.team-list-bottom-1 {
+			border-right: 1px solid;
+			border-color: var(--team-color-sub);
+		}
+	}
+
+	&:hover, &:focus-visible, &:focus {
+		@media ( width >= 576px ) {
+		box-shadow: 0 0 .5rem color-mix(in srgb, var(--team-hover) 75%, transparent);
+			.team-list-img {
+				transform: scale(1.1);
+			}
+		}
+	}
+}
+
+.team-detail-banner {
+	background: url(../img/bg/team_bg.png) center/cover no-repeat;
+	background-blend-mode: multiply;
+	background-color: var(--team-color);
+	color: var(--team-fg);
+	padding-block: 2.5rem;
+
+	> .lg\:container {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.team-detail-nav {
+		display: flex;
+		flex-wrap: nowrap;
+		max-width: 100%;
+		min-width: 0;
+		overflow: auto;
+		align-self: center;
+		background-color: color-mix(in srgb, var(--team-color) 90%, black);
+		border: solid var(--team-color-sub) var(--bs-border-width);
+		border-radius: 50rem;
+		padding: .5rem;
+		scroll-padding-inline: .5rem;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		.nav-team {
+			display: flex;
+			flex-direction: row;
+			gap: .5rem;
+			padding: 0;
+			margin: 0;
+			flex-shrink: 0;
+		}
+	}
+
+	.nav-link {
+		padding: .25rem .75rem;
+		border-radius: 50rem;
+		color: color-mix(in srgb, var(--team-fg) 75%, transparent);
+		transition: color .2s ease-in-out, background-color .2s ease-in-out;
+		white-space: nowrap;
+
+		&:hover, &:focus, &:focus-visible {
+			background-color: color-mix(in srgb, var(--team-color) 82.5%, black);
+			color: color-mix(in srgb,
+				var(--team-color-sub) 95%,
+				transparent
+			);
+		}
+
+		&.active {
+			background: var(--team-color-sub) var(--bs-gradient);
+			color: var(--team-fg-sub);
+		}
+	}
+}
+
+@media ( width < 768px ) {
+	.team-detail-nav {
+		display: none !important;
+	}
+}
+
+@media ( width >= 768px ) {
+	.team-nav {
+		display: none;
+	}
+}

@@ -37,5 +37,6 @@ return [
 	],
 	
 	'args' => [
+		'home/team'		=> 3,
 	],
 ];

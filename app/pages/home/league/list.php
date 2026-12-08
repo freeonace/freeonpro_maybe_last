@@ -2,6 +2,12 @@
 ?>
 
 <div class="d-flex flex-column">
+	<div class="league-list-banner">
+		<div class="container">
+			<span class="banner-title">League</span>
+			<p class="banner-subtitle"></p>
+		</div>
+	</div>
 	<div class="lg:container">
 		<div class="layout">
 			<div class="league-list">

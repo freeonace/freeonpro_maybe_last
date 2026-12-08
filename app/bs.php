@@ -3,6 +3,7 @@ define('APP', __DIR__);
 define('BASE_URL', rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'));
 require __DIR__ . '/db.php';
 require __DIR__ . '/data/users.php';
+require __DIR__ . '/data/teams.php';
 
 function layout(string $key, $value = null) {
 	static $opt = ['header' => true, 'footer' => true, 'body_class' => ''];
@@ -149,9 +150,9 @@ function rgb_hex(array $c): string {
 }
 
 function readable_on(array $bg, float $whiteMin = 3.5): array {
-	$white = contrast_ratio($bg, [255, 255, 255]);
-	$black = contrast_ratio($bg, [0, 0, 0]);
-	return ($white >= $whiteMin || $white > $black) ? [255, 255, 255] : [0, 0, 0];
+	$white = contrast_ratio($bg, [245, 245, 245]);
+	$black = contrast_ratio($bg, [15, 15, 15]);
+	return ($white >= $whiteMin || $white > $black) ? [245, 245, 245] : [15, 15, 15];
 }
 
 function color_style(?string $color, ?string $subcol, string $prefix): string {
@@ -160,7 +161,6 @@ function color_style(?string $color, ?string $subcol, string $prefix): string {
 
 	$text   = readable_on($main);
 	$stxt   = readable_on($sub);
-	$accent = contrast_ratio($sub, $main) >= 3 ? $sub : $text;
 
 	$vars = [
 		'color'     => $main,
@@ -168,7 +168,6 @@ function color_style(?string $color, ?string $subcol, string $prefix): string {
 		'hover'     => $sub,
 		'fg'        => $text,
 		'fg-sub'    => $stxt,
-		'accent'    => $accent,
 	];
 	$css = '';
 	foreach ($vars as $k => $rgb) $css .= "--$prefix-$k: " . rgb_hex($rgb) . '; ';

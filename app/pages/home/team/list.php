@@ -1,4 +1,9 @@
 <?php
+$leagues  = team_leagues();
+
+$q       = $_GET['league'] ?? null;
+$active  = team_league_by_slug($leagues, is_string($q) ? $q : null);
+$teams   = team_list($active ? (int)$active['id'] : null);
 ?>
 
 <div class="d-flex flex-column">
@@ -10,6 +15,9 @@
 	</div>
 	<div class="lg:container">
 		<div class="layout">
+		<?php if (!$leagues): ?>
+			<p class="info-error">No teams yet.</p>
+		<?php else: ?>
 			<div class="row g-9">
 				<div class="col-12 lg:col-4 xl:col-3">
 					<div class="d-flex flex-column gap-3">
@@ -20,67 +28,55 @@
 							</label>
 						</div>
 						<div class="order-1 lg:order-2">
-							<ul class="nav-search">
+							<ul class="nav-search" id="teamTabs">
 								<li class="nav-item">
-									<a class="nav-link active" href="">All</a>
+									<button class="nav-link<?= $active ? '' : ' active' ?>" data-league="" aria-selected="<?= $active ? 'false' : 'true' ?>">All</button>
 								</li>
+								<?php foreach ($leagues as $l): $on = $active && (int)$active['id'] === (int)$l['id'];?>
 								<li class="nav-item">
-									<a class="nav-link" href="">Cartbridge League</a>
+									<button class="nav-link<?= $on ? ' active' : '' ?>" data-league="<?= e($l['slug']) ?>" aria-selected="<?= $on ? 'true' : 'false' ?>"><?= e($l['name']) ?></button>
 								</li>
+								<?php endforeach; ?>
 							</ul>
 						</div>
 					</div>
 				</div>
 				<div class="col-12 lg:col-8 xl:col-9">
 					<div class="team-list-layout">
-						<div class="team-list-grid">
-						<?php for ($i=1; $i <= 20; $i++): ?>
-							<a class="team-list-card">
-								<div class="team-list-body">
-									<img class="team-list-img" src="">
-									<div class="team-list-detail">
-										<div class="team-list-name">
-											<span>teamName</span>
-										</div>
-										<div class="team-list-location">
-											<div class="team-list-city">
-												<span class="material-symbols-outlined">location_city</span>
-												<span>City</span>
-											</div>
-											<div class="team-list-stade">
-												<span class="material-symbols-outlined">stadium</span>
-												<span>Stadium</span>
-											</div>
-										</div>
-									</div>
-								</div>
-								<div class="team-list-bottom">
-									<div class="team-list-bottom-1">
-										<span>Team Details</span>
-									</div>
-									<div class="team-list-bottom-2">Coming Soon</div>
-								</div>
-							</a>
-						<?php endfor; ?>
+						<div id="teamResults">
+						<?php if (!$teams): ?>
+							<p class="info-error">No teams found.</p>
+						<?php else: ?>
+							<div class="team-list-grid">
+							<?php foreach ($teams as $t): ?>
+								<?php component('card-teams', compact('t')); ?>
+							<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
 						</div>
 						<nav aria-label="Team Page">
 							<ul class="pagination">
 								<li class="page-item">
-									<a class="page-link" href="" aria-label="Previous">
+									<button class="page-link" aria-label="Previous">
 										<span aria-hidden="true">&laquo;</span>
-									</a>
+									</button>
 								</li>
-								<li class="page-item"><a class="page-link" href="#">1</a></li>
 								<li class="page-item">
-									<a class="page-link" href="" aria-label="Next">
+									<button class="page-link">1</button>
+								</li>
+								<li class="page-item">
+									<button class="page-link" aria-label="Next">
 										<span aria-hidden="true">&raquo;</span>
-									</a>
+									</button>
 								</li>
 							</ul>
 						</nav>
 					</div>
 				</div>
 			</div>
+		<?php endif; ?>
 		</div>
 	</div>
 </div>
+
+<script src="<?= e(asset('js/teams.js')) ?>" defer></script>
