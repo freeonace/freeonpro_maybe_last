@@ -71,9 +71,15 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 							<span class="material-symbols-outlined caretBtn">arrow_drop_down</span>
 						</button>
 						<div class="theme-toggle-menu" id="theme-menu" hidden>
-							<button data-theme-value="light">Light</button>
-							<button data-theme-value="dark">Dark</button>
-							<button data-theme-value="system">System</button>
+							<button data-theme-value="light">
+								Light <span class="material-symbols-outlined">light_mode</span>
+							</button>
+							<button data-theme-value="dark">
+								Dark <span class="material-symbols-outlined">dark_mode</span>
+							</button>
+							<button data-theme-value="system">
+								System <span class="material-symbols-outlined">contrast</span>
+							</button>
 						</div>
 					</div>
 				</div>
@@ -94,9 +100,15 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 			<div class="d-flex flex-column gap-3">
 				<span class="nav-theme-label">Theme</span>
 				<div id="theme-menu" class="d-grid" style="grid-template-columns: repeat(3, 1fr); gap: .25rem;">
-					<button data-theme-value="light">Light</button>
-					<button data-theme-value="dark">Dark</button>
-					<button data-theme-value="system">System</button>
+					<button data-theme-value="light">
+						Light <span class="material-symbols-outlined">light_mode</span>
+					</button>
+					<button data-theme-value="dark">
+						Dark <span class="material-symbols-outlined">dark_mode</span>
+					</button>
+					<button data-theme-value="system">
+						System <span class="material-symbols-outlined">contrast</span>
+					</button>
 				</div>
 			</div>
 		</div>

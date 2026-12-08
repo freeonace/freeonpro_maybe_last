@@ -38,17 +38,19 @@
 							<a class="team-list-card">
 								<div class="team-list-body">
 									<img class="team-list-img" src="">
-									<div class="team-list-name">
-										<span>teamName</span>
-									</div>
-									<div class="team-list-location">
-										<div class="team-list-city">
-											<span class="material-symbols-outlined">location_city</span>
-											<span>City</span>
+									<div class="team-list-detail">
+										<div class="team-list-name">
+											<span>teamName</span>
 										</div>
-										<div class="team-list-stade">
-											<span class="material-symbols-outlined">stadium</span>
-											<span>Stadium</span>
+										<div class="team-list-location">
+											<div class="team-list-city">
+												<span class="material-symbols-outlined">location_city</span>
+												<span>City</span>
+											</div>
+											<div class="team-list-stade">
+												<span class="material-symbols-outlined">stadium</span>
+												<span>Stadium</span>
+											</div>
 										</div>
 									</div>
 								</div>
