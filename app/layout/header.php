@@ -68,7 +68,7 @@ $brandTo  = $brandSec['url'] ?? $brandKey;
 					<div class="theme-toggle" aria-label="Theme toggle">
 						<button type="button" class="theme-toggle-btn" aria-expanded="false">
 							<span>Theme</span>
-							<span class="material-symbols-outlined caretBtn">arrow_drop_down</span>
+							<span class="material-icons-round caretBtn">expand_more</span>
 						</button>
 						<div class="theme-toggle-menu" id="theme-menu" hidden>
 							<button data-theme-value="light">

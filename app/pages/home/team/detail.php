@@ -19,13 +19,20 @@ if (($args[1] ?? '') !== team_slug($team['alt'], $team['name']) || ($tab === 'ov
 page_title($team['name']);
 
 $fallback = BASE_URL . '/asset/img/team_blank.png';
+$estYear = substr((string)$team['est'], 0, 4);
+$estYear = ($estYear !== '' && $estYear !== '0000') ? $estYear : null;
+$stadium = trim((string)$team['stadium']);
+$seats   = (int)$team['capacity'] > 0 ? number_format((int)$team['capacity'], 0, ',', '.') : null;
+$estTs  = $estYear !== null ? strtotime((string)$team['est']) : false;
+$estTxt = $estTs ? date('d F Y', $estTs) : null;
+$age    = $estTs ? (new DateTime('@' . $estTs))->diff(new DateTime())->y : null;
 ?>
 
 <div class="d-flex flex-column" style="<?= e(team_style($team['color'], $team['subcol'])) ?>">
 	<div class="team-detail-banner">
 		<div class="lg:container">
 			<div class="team-detail-content">
-				<img class="logo-lg" src="<?= e(team_logo((int)$t['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+				<img class="logo-lg" src="<?= e(team_logo((int)$team['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
 				<div class="team-detail-info">
 					<div class="team-detail-name">
 						<span class="team-alt"><?= e($team['alt']) ?></span>
@@ -45,6 +52,15 @@ $fallback = BASE_URL . '/asset/img/team_blank.png';
 					</li>
 				<?php endforeach; ?>
 				</ul>
+				<div class="team-detail-button">
+					<label class="user-fav">
+						<input type="checkbox" disabled>
+						<span class="material-icons-outlined">favorite</span>
+					</label>
+					<div class="team-detail-close">
+						<a class="close-btn" role="button" href="<?= e(url('home', 'team')) ?>">Back to menu</a>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -58,23 +74,35 @@ $fallback = BASE_URL . '/asset/img/team_blank.png';
 			<?php endforeach; ?>
 			</ul>
 		</div>
-		<div class="layout">
+		<div class="detail">
 			<?php require __DIR__ . "/tabs/$tab.php"; ?>
+			<!--<div class="team-sponsor">
+				<div class="container">
+					<div class="d-flex flex-wrap align-items-center justify-content-center gap-5 text-center">
+					<?php for($s=1; $s <= 8; $s++): ?>
+						<div class="sponsor">
+							<img src="">
+							<span>Sponsor <?= $s ?></span>
+						</div>
+					<?php endfor; ?>
+					</div>
+				</div>
+			</div>-->
 		</div>
 	</div>
-</div>
 
-<script>
-	document.addEventListener('DOMContentLoaded', () => {
-		document.querySelectorAll('.team-nav').forEach(nav => {
-			const active = nav.querySelector('.nav-link.active');
-			if (!active) return;
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			document.querySelectorAll('.team-nav').forEach(nav => {
+				const active = nav.querySelector('.nav-link.active');
+				if (!active) return;
 
-			const navRect = nav.getBoundingClientRect();
-			const itemRect = active.getBoundingClientRect();
-			const offset = itemRect.left - navRect.left - (navRect.width - itemRect.width) / 2;
+				const navRect = nav.getBoundingClientRect();
+				const itemRect = active.getBoundingClientRect();
+				const offset = itemRect.left - navRect.left - (navRect.width - itemRect.width) / 2;
 
-			nav.scrollLeft += offset;
+				nav.scrollLeft += offset;
+			});
 		});
-	});
-</script>
+	</script>
+</div>

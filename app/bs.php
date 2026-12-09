@@ -164,11 +164,11 @@ function color_style(?string $color, ?string $subcol, string $prefix): string {
 	$stxt   = readable_on($sub);
 
 	$vars = [
-		'color'     => $main,
-		'color-sub' => $sub,
-		'hover'     => $sub,
-		'fg'        => $text,
-		'fg-sub'    => $stxt,
+		'color'		=> $main,
+		'color-sub'	=> $sub,
+		'hover'		=> $sub,
+		'fg'		=> $text,
+		'fg-sub'	=> $stxt,
 	];
 	$css = '';
 	foreach ($vars as $k => $rgb) $css .= "--$prefix-$k: " . rgb_hex($rgb) . '; ';

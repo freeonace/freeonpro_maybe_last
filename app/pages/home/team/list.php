@@ -31,7 +31,7 @@ $pages   = $result['pages'];
 		<?php else: ?>
 			<div class="row g-9">
 				<div class="col-12 lg:col-4 xl:col-3">
-					<div class="d-flex flex-column gap-3" style="position: sticky; top: 0;">
+					<div class="d-flex flex-column gap-3 tablist">
 						<form class="order-2 lg:order-1" id="teamSearchForm" method="get" action="<?= e(url('home', 'team')) ?>" role="search">
 						<?php if ($slug): ?>
 							<input type="hidden" name="league" value="<?= e($slug) ?>">
@@ -40,7 +40,7 @@ $pages   = $result['pages'];
 								<span class="material-symbols-outlined search-icon">search</span>
 								<input type="text" id="teamSearch" name="q" value="<?= e($search) ?>" placeholder="Search teams" autocomplete="off" data-min="<?= TEAM_SEARCH_MIN ?>">
 								<a class="search-clear" id="teamSearchClear" role="button" href="<?= e(team_list_url($slug)) ?>" aria-label="Clear search"<?= $search === '' ? ' hidden' : '' ?> title="Clear">
-									<i class="fa-solid fa-xmark"></i>
+									<i class="fa-solid fa-circle-xmark"></i>
 								</a>
 							</label>
 						</form>
