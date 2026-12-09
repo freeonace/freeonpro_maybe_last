@@ -3,11 +3,7 @@ $fallback = $fallback ?? (BASE_URL . '/asset/img/team_blank.png');
 ?>
 <a class="team-list-card" style="<?= e(team_style($t['color'], $t['subcol'])) ?>" href="<?= e(team_info_url((int)$t['id'], $t['alt'], $t['name'])) ?>">
 	<div class="team-list-body">
-		<img class="team-list-img"
-			src="<?= e(team_logo((int)$t['id'])) ?>"
-			alt=""
-			loading="lazy"
-			onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+		<img class="team-list-img" src="<?= e(team_logo((int)$t['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
 		<div class="team-list-detail">
 			<div class="team-list-name">
 				<span><?= e($t['name']) ?></span>

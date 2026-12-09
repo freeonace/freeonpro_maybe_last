@@ -18,13 +18,25 @@ if (($args[1] ?? '') !== team_slug($team['alt'], $team['name']) || ($tab === 'ov
 
 page_title($team['name']);
 
-$fallback = BASE_URL . '/asset/img/team/default.png';
+$fallback = BASE_URL . '/asset/img/team_blank.png';
 ?>
 
 <div class="d-flex flex-column" style="<?= e(team_style($team['color'], $team['subcol'])) ?>">
 	<div class="team-detail-banner">
 		<div class="lg:container">
-			<span>A1</span>
+			<div class="team-detail-content">
+				<img class="logo-lg" src="<?= e(team_logo((int)$t['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+				<div class="team-detail-info">
+					<div class="team-detail-name">
+						<span class="team-alt"><?= e($team['alt']) ?></span>
+						<span class="team-name"><?= e($team['name']) ?></span>
+						<span class="team-short">(<?= e($team['short']) ?>)</span>
+					</div>
+					<div class="team-detail-meta">
+						<span class="team-detail-comp"><?= e($team['entity']) ?></span>
+					</div>
+				</div>
+			</div>
 			<div class="team-detail-nav" aria-label="Team sections">
 				<ul class="nav-team">
 				<?php foreach ($tabs as $key => $label): $on = ($key === $tab); ?>
@@ -37,9 +49,32 @@ $fallback = BASE_URL . '/asset/img/team/default.png';
 		</div>
 	</div>
 	<div class="team-detail">
-		<div class="team-nav">A1</div>
+		<div class="team-nav">
+			<ul class="nav-team-sub">
+			<?php foreach ($tabs as $key => $label): $on = ($key === $tab); ?>
+				<li class="nav-item">
+					<a class="nav-link<?= $on ? ' active' : '' ?>"<?= $on ? ' aria-current="page"' : '' ?> href="<?= e(team_info_url($teamId, $team['alt'], $team['name'], $key === 'overview' ? null : $key)) ?>"><?= e($label) ?></a>
+				</li>
+			<?php endforeach; ?>
+			</ul>
+		</div>
 		<div class="layout">
 			<?php require __DIR__ . "/tabs/$tab.php"; ?>
 		</div>
 	</div>
 </div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		document.querySelectorAll('.team-nav').forEach(nav => {
+			const active = nav.querySelector('.nav-link.active');
+			if (!active) return;
+
+			const navRect = nav.getBoundingClientRect();
+			const itemRect = active.getBoundingClientRect();
+			const offset = itemRect.left - navRect.left - (navRect.width - itemRect.width) / 2;
+
+			nav.scrollLeft += offset;
+		});
+	});
+</script>
