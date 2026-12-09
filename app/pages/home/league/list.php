@@ -1,4 +1,21 @@
 <?php
+$topIds   = [10, 11, 12, 13, 16];
+$fallback = BASE_URL . '/asset/img/team_blank.png';
+
+$found = leagues_by_ids($topIds);
+$topCards = [];
+foreach ($topIds as $id) {
+	if (isset($found[$id])) $topCards[] = [$found[$id], league_url($id, $found[$id]['alt'])];
+}
+
+$groups = [];
+foreach (leagues_by_entity() as $rows) {
+	$items = [];
+	foreach ($rows as $c) {
+		if (!isset($found[$c['id']])) $items[] = [$c, league_url($c['id'], $c['alt'])];
+	}
+	if ($items) $groups[] = [$rows[0]['entity'], $items];
+}
 ?>
 
 <div class="d-flex flex-column">
@@ -15,33 +32,40 @@
 					<h4>Top-5 League</h4>
 					<div class="container">
 						<div class="league-list-grid">
-						<?php for ($a=1; $a <=5; $a++) : ?>
-							<a class="league-card" href="">
-								<img class="league-img" src="...">
-								<span class="league-name">League</span>
+						<?php foreach ($topCards as [$c, $href]): compact('c', 'href', 'fallback'); ?>
+							<a class="league-card" href="<?= e($href) ?>" style="<?= e(league_style($c['color'], $c['subcol'])) ?>">
+								<img class="league-img" src="" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+								<div class="league-name">
+									<span><?= e($c['name']) ?></span>
+								</div>
 							</a>
-						<?php endfor; ?>
+						<?php endforeach; ?>
 						</div>
 					</div>
 				</div>
 				<div class="d-flex flex-column gap-5">
 					<h4>Other League</h4>
 					<ul class="league-list-group">
-					<?php for ($i=1; $i <= 10; $i++): ?>
+					<?php foreach ($groups as [$entity, $items]): ?>
 						<li class="league-list-item">
 							<div class="league-list-card">
 								<div class="league-list-name">
 									<img class="flag-sm" src="">
-									<span>League</span>
+									<span><?= e($entity) ?></span>
 								</div>
 								<div class="league-list-link">
-								<?php for ($e=1; $e <= 3; $e++): ?>
-									<a role="button" class="btn-solid btn-sm" href="">A</a>
-								<?php endfor; ?>
+								<?php foreach ($items as [$c, $href]): ?>
+									<a role="button" class="league-link" href="<?= e($href) ?>" style="<?= e(league_style($c['color'], $c['subcol'])) ?>">
+										<div class="d-flex align-items-center gap-1">
+											<img class="logo-sm" src="..." onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+											<span><?= e($c['name']) ?></span>
+										</div>
+									</a>
+								<?php endforeach; ?>
 								</div>
 							</div>
 						</li>
-					<?php endfor; ?>
+					<?php endforeach; ?>
 					</ul>
 				</div>
 			</div>

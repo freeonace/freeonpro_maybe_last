@@ -37,6 +37,7 @@ return [
 	],
 	
 	'args' => [
-		'home/team'		=> 3,
+		'home/team'			=> 3,
+		'home/league'		=> 3,
 	],
 ];

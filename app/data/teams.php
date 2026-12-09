@@ -1,4 +1,8 @@
 <?php
+const TEAM_PER_PAGE      = 20;
+const TEAM_SEARCH_MIN    = 4;
+const TEAM_HIDDEN_ENTITY = '%International%';
+
 function team_slug(?string $alt, ?string $name = null): string {
 	$src = trim((string)$alt) !== '' ? $alt : $name;
 	return slugify($src) ?: 'teams';
@@ -47,6 +51,13 @@ function team_league_by_slug(array $leagues, ?string $slug): ?array {
 	return null;
 }
 
+function team_search_term($q): string {
+	if (!is_string($q)) return '';
+	$q = trim((string)preg_replace('/\s+/u', ' ', $q));
+	if (mb_strlen($q) < TEAM_SEARCH_MIN) return '';
+	return mb_substr($q, 0, 50);
+}
+
 function team_sorts(): array {
 	return [
 		'id'     => 't.teamID',
@@ -55,28 +66,65 @@ function team_sorts(): array {
 	];
 }
 
-function team_list(?int $entityId = null, string $sort = 'id'): array {
+function team_page(?int $entityId = null, string $search = '', int $page = 1, string $sort = 'id'): array {
 	$sorts = team_sorts();
 	$order = $sorts[$sort] ?? $sorts['id'];
 
-	$sql = 'SELECT t.teamID AS id, t.teamName AS name, t.teamAlt AS alt, t.teamShort AS short,
-	               t.teamCity AS city, t.teamEntity AS entity_id,
-	               t.teamColor AS color, t.teamSubCol AS subcol,
-	               e.entityName AS entity,
-	               s.stadeName AS stadium
-	        FROM team t
-	        LEFT JOIN entity e ON e.entityId = t.teamEntity
-	        LEFT JOIN stadium s ON s.stadeID = t.teamStade';
+	$from  = ' FROM team t
+	           LEFT JOIN entity e ON e.entityId = t.teamEntity
+	           LEFT JOIN stadium s ON s.stadeID = t.teamStade';
+	$where = ['(e.entityName IS NULL OR e.entityName NOT LIKE :hide)'];
+	$args  = ['hide' => TEAM_HIDDEN_ENTITY];
 
-	$params = [];
 	if ($entityId !== null) {
-		$sql .= ' WHERE t.teamEntity = :entity';
-		$params['entity'] = $entityId;
+		$where[]        = 't.teamEntity = :entity';
+		$args['entity'] = $entityId;
 	}
+	if ($search !== '') {
+		$like = '%' . str_replace(['|', '%', '_'], ['||', '|%', '|_'], $search) . '%';
+		$where[] = "(t.teamName LIKE :s1 ESCAPE '|' OR t.teamAlt LIKE :s2 ESCAPE '|')";
+		$args['s1'] = $args['s2'] = $like;
+	}
+	$w = ' WHERE ' . implode(' AND ', $where);
 
-	$st = db()->prepare($sql . ' ORDER BY ' . $order);
-	$st->execute($params);
-	return $st->fetchAll();
+	$st = db()->prepare('SELECT COUNT(*)' . $from . $w);
+	$st->execute($args);
+	$total = (int)$st->fetchColumn();
+
+	$per   = TEAM_PER_PAGE;
+	$pages = max(1, (int)ceil($total / $per));
+	$page  = min(max(1, $page), $pages);
+
+	$st = db()->prepare(
+		'SELECT t.teamID AS id, t.teamName AS name, t.teamAlt AS alt, t.teamShort AS short,
+		        t.teamCity AS city, t.teamEntity AS entity_id,
+		        t.teamColor AS color, t.teamSubCol AS subcol,
+		        e.entityName AS entity,
+		        s.stadeName AS stadium'
+		. $from . $w
+		. ' ORDER BY ' . $order
+		. ' LIMIT ' . $per . ' OFFSET ' . (($page - 1) * $per)
+	);
+	$st->execute($args);
+
+	return ['rows' => $st->fetchAll(), 'total' => $total, 'page' => $page, 'pages' => $pages];
+}
+
+function team_list_url(?string $league = null, string $search = '', int $page = 1): string {
+	$qs = array_filter(
+		['league' => $league, 'q' => $search, 'page' => $page > 1 ? $page : null],
+		static fn($v) => $v !== null && $v !== ''
+	);
+	return url('home', 'team') . ($qs ? '?' . http_build_query($qs) : '');
+}
+
+function team_page_window(int $page, int $pages, int $around = 1): array {
+	$out = [];
+	for ($i = 1; $i <= $pages; $i++) {
+		if ($i === 1 || $i === $pages || abs($i - $page) <= $around) $out[] = $i;
+		elseif (end($out) !== null) $out[] = null;
+	}
+	return $out;
 }
 
 function team_style(?string $color, ?string $subcol): string {
