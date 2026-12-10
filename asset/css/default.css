@@ -228,10 +228,10 @@ html.nav-open {
 }
 
 .detail {
-	padding-block: 1rem;
+	padding-block: 1.25rem;
 
 	@media ( width >= 768px ) {
-		padding-block: 2rem;
+		padding-block: 2.5rem;
 	}
 }
 
@@ -1048,6 +1048,39 @@ html.nav-open {
 		&:hover, &:focus, &:focus-visible, &:active {
 			background-color: rgb(from var(--league-color) calc(r * 0.85) calc(g * 0.85) calc(b * 0.85));
 		}
+	}
+}
+
+/* Tables */
+.table-detail {
+	width: 100%;
+	margin-block: 0;
+
+	th:nth-child(1) { min-width: 50px; }
+	th:nth-child(2) { min-width: 200px; }
+	th:nth-child(n+3) {
+		min-width: 50px;
+	}
+
+	th:nth-child(1), td:nth-child(1) {
+		text-align: right;
+	}
+
+	th:nth-child(n+3), td:nth-child(n+3) {
+		text-align: center;
+	}
+
+	th:nth-child(3), td:nth-child(3) {
+		font-weight: bolder;
+		color: var(--accent);
+	}
+
+	th:nth-child(10), td:nth-child(10) {
+		font-weight: bolder;
+	}
+
+	th, td {
+		align-content: center;
 	}
 }
 

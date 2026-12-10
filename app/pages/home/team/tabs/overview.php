@@ -1,6 +1,72 @@
 <div class="lg:container">
+	<h3><?= e($team['name']) ?> Overview</h3>
+	<div class="stats-row row row-cols-2 sm:row-cols-4 text-center g-5">
+		<div class="col card">
+			<div class="d-flex flex-column">
+				<strong class="points">8</strong>
+				<span class="status">Play</span>
+			</div>
+		</div>
+		<div class="col card">
+			<div class="d-flex flex-column">
+				<strong class="points">8</strong>
+				<span class="status">Win</span>
+			</div>
+		</div>
+		<div class="col card">
+			<div class="d-flex flex-column">
+				<strong class="points">+8</strong>
+				<span class="status">Diff.</span>
+			</div>
+		</div>
+		<div class="col card">
+			<div class="d-flex flex-column">
+				<strong class="points">8</strong>
+				<span class="status">Points</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="form-row row row-cols-1 md:row-cols-2 g-5">
+		<div class="col card">A</div>
+		<div class="col card">
+			<span class="card-title"><?= e($team['alt']) ?> Form</span>
+		</div>
+	</div>
+
+	<div class="standing-row">
+		<div class="card">
+			<div class="card-title">
+				<span class="d-none md:d-inline"><?= e($team['name']) ?> Tables</span>
+				<span class="d-inline md:d-none"><?= e($team['alt']) ?> Tables</span>
+			</div>
+			<div class="table-responsive">
+				<table class="table table-detail">
+					<thead>
+						<tr>
+							<th>Pos</th><th>Team</th><th>Pts</th><th>W</th><th>D</th>
+							<th>L</th><th>GF</th><th>GA</th><th>Diff</th><th>M</th>
+						</tr>
+					</thead>
+					<tbody>
+					<?php for ($t=1; $t<=5; $t++): ?>
+						<tr>
+							<td><?= $t ?></td>
+							<td>Team <?= $t ?></td>
+							<td>0</td><td>0</td><td>0</td><td>0</td>
+							<td>0</td><td>0</td><td>0</td><td>0</td>
+						</tr>
+					<?php endfor; ?>
+					</tbody>
+				</table>
+			</div>
+			<a class="card-link" href="">See full tables</a>
+		</div>
+	</div>
+</div>
+<!--<div class="lg:container">
 	<div class="row g-5">
-		<div class="col-12 md:col-6 lg:col-7 xl:col-8 order-2 md:order-1">
+		<div class="col-12 lg:col-8 xl:col-9 order-2 lg:order-1">
 			<div class="d-flex flex-column gap-5">
 				<div class="row row-cols-1 xl:row-cols-2 g-5">
 					<div class="col card matches">
@@ -26,7 +92,7 @@
 					</div>
 				</div>
 
-				<div class="row row-cols-2 sm:row-cols-4 md:row-cols-2 xl:row-cols-4 text-center g-5">
+				<div class="row row-cols-2 sm:row-cols-4 xl:row-cols-4 text-center g-5">
 					<div class="col card">
 						<div class="d-flex flex-column">
 							<strong class="points">8</strong>
@@ -53,20 +119,20 @@
 					</div>
 				</div>
 
-				<div class="card">
-					<div class="card-title"><?= e($team['short']) ?> Tables</div>
-					<div>A</div>
-					<a class="card-link" href="">See all tables</a>
+				<div class="row row-cols-1 g-5">
+				<?php for($m=1; $m<=5; $m++): ?>
+					<div class="col">A</div>
+				<?php endfor; ?>
 				</div>
 			</div>
 		</div>
 
-		<aside class="col-12 md:col-6 lg:col-5 xl:col-4 order-1 md:order-2">
+		<aside class="col-12 lg:col-4 xl:col-3 order-1 lg:order-2">
 			<div class="d-flex flex-column gap-5 aside">
 				<div class="card">
 					<div class="card-title">About <?= e($team['alt']) ?></div>
 					<div>
-						<p class="text-justify"><?= e($team['name']) ?> is a football club based in <?= e($team['city']) ?>, <?= e($team['region']) ?>. <?= e($team['alt']) ?> competing in the <?= e($team['entity']) ?>. <?= e($team['alt']) ?> established in <?= e(date('d F Y', strtotime($team['est']))) ?>, participating in most of <?= e(site('name')) ?> competitions and leagues since <?= (new DateTime($team['est']))->diff(new DateTime())->y ?> years ago.</p>
+						<p class="text-justify"><?= e($team['name']) ?> is a football club based in <?= e($team['city']) ?>, <?= e($team['region']) ?>. <?= e($team['alt']) ?> competes in the <?= e($team['entity']) ?> and was established on 12 March 2004.</p>
 					</div>
 					<div class="detail-information">
 						<?php if ($stadium !== ''): ?>
@@ -96,7 +162,14 @@
 						</div>
 					</div>
 				</div>
+
+				<div class="card">
+					<div class="card-title">Team Tables</div>
+					<div>A</div>
+					<a class="card-link" href="">See all tables</a>
+				</div>
 			</div>
 		</aside>
 	</div>
 </div>
+-->
