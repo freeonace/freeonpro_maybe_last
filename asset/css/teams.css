@@ -215,12 +215,21 @@
 		gap: 3.5rem;
 	}
 
+	img {
+		width: 8rem;
+		aspect-ratio: 1;
+
+		@media ( width < 768px ) {
+			width: 5rem;
+		}
+	}
+
 	.team-detail-content {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: .5rem;
+		gap: 1rem;
 
 		.team-detail-info {
 			display: flex;
@@ -228,13 +237,13 @@
 			align-items: center;
 			justify-content: center;
 			text-align: center;
+			gap: .25rem;
 		}
 
 		.team-detail-meta {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
-			gap: .5rem;
 		}
 
 		.team-detail-name {
@@ -473,7 +482,7 @@
 	.detail>.lg\:container {
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
+		gap: 5rem;
 	}
 
 	.card {
@@ -488,6 +497,36 @@
 
 		.status {
 			font-size: clamp(1rem, 0.75rem + 0.675vw, 1.25rem);
+		}
+	}
+
+	.card.matches {
+		background-color: var(--team-color);
+		color: var(--team-fg);
+		border-color: color-mix(in srgb, var(--team-color-sub) 75%, transparent);
+
+		.team-matches {
+			display: inline;
+			font-size: xx-large;
+			line-height: 1.25;
+			max-width: 75%;
+			margin-block: 1rem;
+			font-weight: bolder;
+		}
+	}
+
+	.btn-match {
+		display: flex;
+		padding: .25rem .65rem;
+		border-radius: 25rem;
+		border: solid 1px var(--team-color-sub);
+		text-decoration: none;
+		color: var(--team-fg);
+		transition: color .2s ease-in-out, background-color .2s ease-in-out;
+
+		&:hover, &:focus, &:focus-visible {
+			background-color: var(--team-color-sub);
+			color: var(--team-fg-sub);
 		}
 	}
 
@@ -522,9 +561,43 @@
 		}
 	}
 
+	.detail-info {
+		display: flex;
+		flex-direction: column;
+		gap: .15rem;
+
+		.detail-information {
+			display: grid;
+			grid-template-columns: 2fr 3fr;
+		}
+
+		.team-color, .team-color-sub {
+			width: 1.75rem;
+			aspect-ratio: 1;
+			border: solid 1.5px var(--card-team-border);
+		}
+
+		.team-color {
+			background-color: var(--team-color);
+		}
+
+		.team-color-sub {
+			background-color: var(--team-color-sub);
+		}
+	}
+
 	.table-detail th, .table-detail td {
 		background-color: transparent;
 		border-color: var(--card-team-border);
+	}
+
+	.team-match-card {
+		height: 100%;
+		width: 100%;
+		border-radius: .75rem;
+		border: solid 1px var(--card-team-border);
+		background-color: var(--card-team-bg);
+		padding: 1rem;
 	}
 }
 

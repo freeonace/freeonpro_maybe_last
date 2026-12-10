@@ -22,9 +22,9 @@ $fallback = BASE_URL . '/asset/img/team_blank.png';
 $estYear = substr((string)$team['est'], 0, 4);
 $estYear = ($estYear !== '' && $estYear !== '0000') ? $estYear : null;
 $stadium = trim((string)$team['stadium']);
-$seats   = (int)$team['capacity'] > 0 ? number_format((int)$team['capacity'], 0, ',', '.') : null;
+$seats   = (int)$team['capacity'] > 0 ? number_format((int)$team['capacity'], 0, ',') : null;
 $estTs  = $estYear !== null ? strtotime((string)$team['est']) : false;
-$estTxt = $estTs ? date('d F Y', $estTs) : null;
+$estTxt = $estTs ? date('j F Y', $estTs) : null;
 $age    = $estTs ? (new DateTime('@' . $estTs))->diff(new DateTime())->y : null;
 ?>
 
@@ -32,7 +32,7 @@ $age    = $estTs ? (new DateTime('@' . $estTs))->diff(new DateTime())->y : null;
 	<div class="team-detail-banner">
 		<div class="lg:container">
 			<div class="team-detail-content">
-				<img class="logo-lg" src="<?= e(team_logo((int)$team['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+				<img src="<?= e(team_logo((int)$team['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
 				<div class="team-detail-info">
 					<div class="team-detail-name">
 						<span class="team-alt"><?= e($team['alt']) ?></span>
