@@ -200,6 +200,12 @@
 	}
 }
 
+.team-detail-banner, .team-detail {
+	--team-border: color-mix(in srgb, var(--team-color-sub) 90%, white);
+	--team-nav-bg: color-mix(in srgb, var(--team-color) 90%, black);
+	--team-nav-hover: color-mix(in srgb, var(--team-color) 82.5%, black);
+}
+
 .team-detail-banner {
 	background: url(../img/bg/team_bg.png) center/cover no-repeat;
 	background-blend-mode: multiply;
@@ -275,8 +281,8 @@
 		align-self: center;
 
 		.nav-team {
-			background-color: color-mix(in srgb, var(--team-color) 90%, black);
-			border: solid var(--team-color-sub) var(--bs-border-width);
+			background-color: var(--team-nav-bg);
+			border: solid var(--team-border) var(--bs-border-width);
 			border-radius: 50rem;
 			padding: .25rem;
 			margin: 0;
@@ -301,25 +307,25 @@
 		outline: none;
 
 		&:hover, &:focus, &:focus-visible {
-			background-color: color-mix(in srgb, var(--team-color) 82.5%, black);
+			background-color: var(--team-nav-hover);
 			color: color-mix(in srgb, var(--team-fg) 95%, transparent);
 		}
 
 		&.active {
-			background: var(--team-color-sub) var(--bs-gradient);
+			background: var(--team-border) var(--bs-gradient);
 			color: var(--team-fg-sub);
 		}
 	}
 
 	.user-fav {
-		border-color: var(--team-color-sub);
+		border-color: var(--team-border);
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		padding: .25rem;
 		aspect-ratio: 1;
 		border-radius: 100%;
-		background-color: color-mix(in srgb, var(--team-color) 90%, black);
+		background-color: var(--team-nav-bg);
 
 		span {
 			padding: .25rem;
@@ -333,14 +339,14 @@
 	}
 
 	.user-fav:has(input:disabled) > span {
-		color: color-mix(in srgb, var(--team-color-sub) 75%, transparent);
+		color: color-mix(in srgb, var(--team-fg) 50%, transparent);
 	}
 
 	.team-detail-close {
 		outline: none;
-		border: solid 1px var(--team-color-sub);
+		border: solid 1px var(--team-border);
 		border-radius: 50rem;
-		background-color: color-mix(in srgb, var(--team-color) 90%, black);
+		background-color: var(--team-nav-bg);
 		padding: .25rem;
 		display: flex;
 		align-items: center;
@@ -356,7 +362,7 @@
 
 		.close-btn:hover, .close-btn:focus, .close-btn:focus-visible, .close-btn:active {
 			color: color-mix(in srgb, var(--team-fg) 95%, transparent);
-			background-color: color-mix(in srgb, var(--team-color) 82.5%, black);
+			background-color: var(--team-nav-hover);
 		}
 	}
 
@@ -482,7 +488,13 @@
 	.detail>.lg\:container {
 		display: flex;
 		flex-direction: column;
-		gap: 5rem;
+		gap: 3.5rem;
+	}
+
+	.match-row {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
 	}
 
 	.card {
@@ -519,10 +531,11 @@
 		display: flex;
 		padding: .25rem .65rem;
 		border-radius: 25rem;
-		border: solid 1px var(--team-color-sub);
+		border: solid 1px var(--team-border);
 		text-decoration: none;
 		color: var(--team-fg);
 		transition: color .2s ease-in-out, background-color .2s ease-in-out;
+		background-color: var(--team-nav-bg);
 
 		&:hover, &:focus, &:focus-visible {
 			background-color: var(--team-color-sub);
@@ -555,6 +568,7 @@
 		margin-top: 1rem;
 		align-self: start;
 		text-decoration: none;
+		display: inline;
 
 		&:hover {
 			color: rgb(from var(--accent) calc(r * .95) calc(g * .95) calc(b * .95));
@@ -590,14 +604,94 @@
 		background-color: transparent;
 		border-color: var(--card-team-border);
 	}
+}
 
-	.team-match-card {
-		height: 100%;
-		width: 100%;
-		border-radius: .75rem;
-		border: solid 1px var(--card-team-border);
-		background-color: var(--card-team-bg);
+.team-match-card {
+	border-radius: .75rem;
+	position: relative;
+	border: solid 1px var(--card-team-border);
+	background-color: var(--card-team-bg);
+	display: block;
+	text-decoration: none;
+	color: currentColor;
+	cursor: pointer;
+
+	.match-card-body {
 		padding: 1rem;
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		gap: .25rem;
+	}
+
+	.team-match-place {
+		display: inline;
+		line-height: 1.25;
+		font-size: clamp(.75rem, .25rem + .85vw, 1rem);
+
+		span {
+			color: var(--navbar-link);
+		}
+
+		.team-match-stadium {
+			color: var(--accent);
+		}
+	}
+
+	.match-card-metadata {
+		font-size: clamp(.75rem, .25rem + .85vw, 1rem);
+
+		.team-match-week {
+			color: var(--accent);
+		}
+
+		.team-match-date {
+			color: var(--navbar-link);
+		}
+	}
+
+	.row {
+		width: 100%;
+	}
+
+	.team-home {
+		justify-content: flex-end;
+	}
+
+	.team-away {
+		justify-content: flex-start;
+	}
+
+	.team-score {
+		justify-content: center;
+		text-align: center;
+		font-size: clamp(.85rem, .25rem + 1vw, 1.75rem);
+		font-weight: bold;
+	}
+
+	.team-home, .team-away {
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: .5rem;
+		font-size: clamp(.85rem, .25rem + 1vw, 1.75rem);
+	}
+
+	@media ( width < 768px ) {
+		.match-card-metadata {
+			display: inline;
+		}
+	}
+
+	@media ( width >= 768px ) {
+		.match-card-metadata {
+			display: flex;
+			flex-direction: column;
+			position: absolute;
+			top: 25%;
+			left: 2%;
+		}
 	}
 }
 

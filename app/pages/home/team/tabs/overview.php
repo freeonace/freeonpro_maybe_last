@@ -48,7 +48,7 @@
 
 		<div class="col card">
 			<span class="card-title">About <?= e($team['alt']) ?></span>
-			<p class="text-justify"><?= e($team['name']) ?> is a football club based in <?= e($team['city']) ?>, <?= e($team['region']) ?>. <?= e($team['alt']) ?> competes in the <?= e($team['entity']) ?> and was established on <?= e($estTxt) ?>.</p>
+			<p class="text-justify"><?= e($team['name']) ?> is a football club based in <?= e($team['city']) ?>, <?= e($team['region']) ?>. <?= e($team['alt']) ?> competes in the <?= e($team['entity']) ?> and was established on <?= e($estTxt) ?>. <a class="card-link" href="<?= e(team_info_url($teamId, $team['alt'], $team['name'], 'history')) ?>">Read more &#x2192;</a></p>
 			<div class="detail-info">
 				<?php if ($stadium !== ''): ?>
 				<div class="detail-information">
@@ -95,8 +95,8 @@
 				<table class="table table-detail">
 					<thead>
 						<tr>
-							<th>Pos</th><th>Team</th><th>Pts</th><th>W</th><th>D</th>
-							<th>L</th><th>GF</th><th>GA</th><th>GD</th><th>M</th>
+							<th>Pos</th><th>Team</th><th title="Points">Pts</th><th title="Match played">M</th><th title="Win">W</th><th title="Draw">D</th>
+							<th title="Lose">L</th><th title="Goal for">GF</th><th title="Goal againts">GA</th><th title="Goal differences">GD</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -111,42 +111,56 @@
 					</tbody>
 				</table>
 			</div>
-			<a class="card-link" href="">See full tables</a>
+			<a class="card-link" href="">See all</a>
 		</div>
 	</div>
 
-	<div class="match-row row row-cols-1 g-5">
-	<?php for ($aa=1; $aa <= 5; $aa++): ?>
-		<div class="col team-match-card">
-			<div class="row align-items-center">
-				<div class="col-12 md:col-1 md:text-start">
-					<div class="d-flex md:flex-column justify-content-between">
-						<span>A1</span>
-						<span>A2</span>
-					</div>
-				</div>
-				<div class="col-12 md:col-10 text-center">
-					<div class="row">
-						<div class="col-5 text-end">
-							<span>teamAlt</span>
-						</div>
-						<div class="col-2 text-center">
-							<span>vs</span>
-						</div>
-						<div class="col-5 text-start">
-							<span>teamAlt</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-12 md:col-1 md:text-end">
-					<div class="d-flex md:flex-column justify-content-between">
-						<span>C1</span>
-						<span>C2</span>
-					</div>
-				</div>
-			</div>
+	<div class="match-row">
+		<div class="d-flex justify-content-between align-items-center">
+			<span class="fs-xl lh-1">Fixtures &amp; Results</span>
+			<a role="button" class="btn-outline theme-primary rounded-pill" href="<?= e(team_info_url($teamId, $team['alt'], $team['name'], 'matches')) ?>">See all</a>
 		</div>
-	<?php endfor; ?>
+		<div class="row row-cols-1 g-5">
+		<?php for ($aa=1; $aa <= 5; $aa++): ?>
+			<div class="col">
+				<a class="team-match-card" href="">
+					<div class="match-card-body">
+						<div class="team-match-place">
+							<strong class="team-match-stadium">Stadium</strong>
+							<span>&middot;</span>
+							<span class="team-match-comp">Competition name</span>
+						</div>
+						<div class="row align-items-center">
+							<div class="col-5">
+								<div class="team-home">
+									<span class="d-none sm:d-block">teamAlt</span>
+									<span class="d-block sm:d-none">Short</span>
+									<img class="logo-md" src="/sfc/asset/img/team_blank.png">
+								</div>
+							</div>
+							<div class="col-2">
+								<div class="team-score">
+									<span>vs</span>
+								</div>
+							</div>
+							<div class="col-5">
+								<div class="team-away">
+									<img class="logo-md" src="/sfc/asset/img/team_blank.png">
+									<span class="d-none sm:d-block">teamAlt</span>
+									<span class="d-block sm:d-none">Short</span>
+								</div>
+							</div>
+						</div>
+						<div class="match-card-metadata">
+							<strong class="team-match-week">Matchweek X</strong>
+							<span class="d-inline md:d-none">&middot;</span>
+							<span class="team-match-date">Sat, 5 Nov &hyphen; 20:00</span>
+						</div>
+					</div>
+				</a>
+			</div>
+		<?php endfor; ?>
+		</div>
 	</div>
 </div>
 <!--<div class="lg:container">

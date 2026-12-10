@@ -1056,7 +1056,7 @@ html.nav-open {
 	width: 100%;
 	margin-block: 0;
 
-	th:nth-child(1) { min-width: 50px; }
+	th:nth-child(1) { min-width: 25px; }
 	th:nth-child(2) { min-width: 150px; }
 	th:nth-child(n+3) {
 		min-width: 50px;
@@ -1064,6 +1064,10 @@ html.nav-open {
 
 	th:nth-child(1), td:nth-child(1) {
 		text-align: right;
+	}
+
+	th:nth-child(n+3) {
+		cursor: pointer;
 	}
 
 	th:nth-child(n+3), td:nth-child(n+3) {

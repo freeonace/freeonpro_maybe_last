@@ -10,6 +10,19 @@
 	--bs-primary-contrast: var(--bs-white);
 }
 
+.match-row {
+	.btn-outline.theme-primary {
+		background-color: transparent;
+		border-color: var(--accent);
+		color: var(--accent);
+
+		&:hover {
+			background-color: var(--accent);
+			color: var(--body-sub);
+		}
+	}
+}
+
 @layer layout {
 	.container, .lg\:container {
 		width: 100%;
