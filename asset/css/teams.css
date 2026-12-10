@@ -604,6 +604,60 @@
 		background-color: transparent;
 		border-color: var(--card-team-border);
 	}
+
+	.squad-information {
+		display: grid;
+		grid-template-columns: 3fr 2fr;
+		column-gap: .75rem;
+		row-gap: .5rem;
+
+		span:nth-child(odd) {
+			text-align: left;
+		}
+
+		span:nth-child(even){
+			text-align: right;
+		}
+	}
+
+	.squad-list {
+		padding: 0;
+		margin: 0;
+		list-style: none;
+
+		.squad-list-item {
+			border: solid var(--bs-border-color);
+			border-width: 0 0 1px;
+			padding-block: 1.5rem .75rem;
+
+			&:last-child {
+				border-block-end-width: 0;
+			}
+		}
+
+		.squad-list-grid {
+			display: grid;
+			gap: 1rem;
+		}
+	}
+
+	@media ( width < 576px ) {
+		.squad-list-grid {
+			grid-template-columns: repeat(1, 1fr);
+		}
+	}
+
+	@media ( width >= 576px ) and ( width < 1024px ) {
+		.squad-list-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media ( width >= 1024px ) {
+		.squad-list-grid {
+			grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+		}
+	}
 }
 
 .team-match-card {

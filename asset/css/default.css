@@ -4,7 +4,7 @@
 	/*--body-col: light-dark(#F5EFEB, #161A12);*/
 
 	--body-col: light-dark(
-		color-mix(in srgb, white 92.5%, var(--primary-col)),
+		color-mix(in srgb, white 95%, var(--primary-col)),
 		color-mix(in srgb, black 92.5%, var(--primary-col))
 	);
 
@@ -755,6 +755,21 @@ html.nav-open {
 .user-fav:has(input:disabled) {
 	pointer-events: none;
 	box-shadow: none;
+}
+
+.btn-filter {
+	display: flex;
+	gap: .25rem;
+	outline: none;
+	color: var(--body-fg);
+	background-color: transparent;
+	border: solid 1px;
+	padding: .25rem .75rem;
+	border-radius: 5px;
+
+	&:hover, &:focus, &:focus-visible, &[aria-expanded="true"] {
+		color: rgb(from var(--body-fg) calc(r * .9) calc(g * .9) calc(b * .9));
+	}
 }
 
 /* Content */
