@@ -51,7 +51,25 @@
 			<div class="d-flex flex-column gap-4">
 				<span class="fs-lg">Goalkeeper</span>
 				<div class="squad-list-grid">
-					<div class="card"></div>
+					<a class="card card-gk">
+						<div class="squad-details">
+							<div class="squad-number">
+								<span class="material-icons">person</span>
+								<span class="squad-info-number">99</span>
+							</div>
+							<div class="squad-info">
+								<div class="squad-name">
+									<span class="d-inline md:d-none">R. Hedges</span>
+									<span class="d-none md:d-inline">Ryan Hedges</span>
+								</div>
+								<div class="squad-info-item">
+									<span>Cartbridge</span>
+									<span>&middot;</span>
+									<span>Goalkeeper</span>
+								</div>
+							</div>
+						</div>
+					</a>
 				</div>
 			</div>
 		</li>
@@ -60,7 +78,7 @@
 			<div class="d-flex flex-column gap-4">
 				<span class="fs-lg">Defender</span>
 				<div class="squad-list-grid">
-					<div class="card"></div>
+					<div class="card card-df"></div>
 				</div>
 			</div>
 		</li>
@@ -69,7 +87,7 @@
 			<div class="d-flex flex-column gap-4">
 				<span class="fs-lg">Midfielder</span>
 				<div class="squad-list-grid">
-					<div class="card"></div>
+					<div class="card card-md"></div>
 				</div>
 			</div>
 		</li>
@@ -78,7 +96,7 @@
 			<div class="d-flex flex-column gap-4">
 				<span class="fs-lg">Forward</span>
 				<div class="squad-list-grid">
-					<div class="card"></div>
+					<div class="card card-fw"></div>
 				</div>
 			</div>
 		</li>

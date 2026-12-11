@@ -638,6 +638,7 @@
 		.squad-list-grid {
 			display: grid;
 			gap: 1rem;
+			grid-auto-rows: 1fr;
 		}
 	}
 
@@ -647,15 +648,100 @@
 		}
 	}
 
-	@media ( width >= 576px ) and ( width < 1024px ) {
+	@media ( width >= 576px ) and ( width < 768px ) {
 		.squad-list-grid {
 			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 
+	@media ( width >= 768px ) and ( width < 1024px ) {
+		.squad-list-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
 	@media ( width >= 1024px ) {
 		.squad-list-grid {
-			grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		}
+	}
+}
+
+.card-gk, .card-df, .card-md, .card-fw {
+	text-decoration: none;
+
+	.squad-number {
+		display: flex;
+		position: relative;
+		padding: .5rem;
+		border: solid 1px;
+		border-radius: .75rem;
+
+		.material-icons {
+			font-size: 2.5rem;
+			z-index: 101;
+		}
+
+		.squad-info-number {
+			user-select: none;
+		}
+	}
+
+	.squad-details {
+		display: flex;
+		flex-direction: row;
+		gap: 1rem;
+		align-items: center;
+	}
+
+	.squad-info {
+		display: flex;
+		flex-direction: column;
+
+		.squad-name {
+			margin-bottom: .25rem;
+			font-weight: bold;
+			color: var(--accent);
+		}
+
+		.squad-info-item {
+			display: inline;
+			font-size: smaller;
+			line-height: 1;
+		}
+	}
+
+	@media ( width < 1024px ) {
+		.material-icons {
+			display: none;
+		}
+	}
+
+	@media ( width >= 1024px ) {
+		.squad-details {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+
+		.squad-info-number {
+			position: absolute;
+			z-index: 100;
+			right: -.65rem;
+			bottom: -.65rem;
+			background-color: var(--accent);
+			aspect-ratio: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 1.75rem;
+			line-height: 1;
+			border-radius: 100%;
+			color: var(--body-sub);
+		}
+
+		.squad-info {
+			text-align: center;
 		}
 	}
 }
