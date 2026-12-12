@@ -8,6 +8,7 @@
 	--bs-primary-border: light-dark(var(--accent-300),var(--accent-600));
 	--bs-primary-focus-ring: light-dark(color-mix(in oklch, var(--accent) 50%, var(--bs-bg-body)),color-mix(in oklch, var(--accent) 75%, var(--bs-bg-body)));
 	--bs-primary-contrast: var(--bs-white);
+	--bs-link-color: var(--accent);
 }
 
 .match-row {
@@ -20,6 +21,20 @@
 			background-color: var(--accent);
 			color: var(--body-sub);
 		}
+	}
+}
+
+.theme-primary {
+	--bs-theme-base: var(--accent);
+}
+
+.d-grid {
+	gap: 1rem;
+}
+
+@media ( width >= 1024px ) {
+	.d-grid.lg\:grid-2 {
+		grid-template-columns: repeat(2, 1fr);
 	}
 }
 

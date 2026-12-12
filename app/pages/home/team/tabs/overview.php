@@ -1,31 +1,4 @@
 <div class="lg:container">
-	<div class="stats-row row row-cols-2 sm:row-cols-4 text-center g-7">
-		<div class="col card">
-			<div class="d-flex flex-column">
-				<strong class="points">8</strong>
-				<span class="status">Play</span>
-			</div>
-		</div>
-		<div class="col card">
-			<div class="d-flex flex-column">
-				<strong class="points">8</strong>
-				<span class="status">Win</span>
-			</div>
-		</div>
-		<div class="col card">
-			<div class="d-flex flex-column">
-				<strong class="points">+8</strong>
-				<span class="status">Diff.</span>
-			</div>
-		</div>
-		<div class="col card">
-			<div class="d-flex flex-column">
-				<strong class="points">8</strong>
-				<span class="status">Points</span>
-			</div>
-		</div>
-	</div>
-
 	<div class="form-row row row-cols-1 xl:row-cols-2 g-7">
 		<div class="col card matches">
 			<div class="d-inline">
@@ -86,6 +59,10 @@
 	</div>
 
 	<div class="standing-row">
+		<div class="d-flex justify-content-between align-items-center">
+			<span class="fs-xl lh-1">Standings &amp; Stats</span>
+			<a role="button" class="btn-outline theme-primary rounded-pill" href="">See all</a>
+		</div>
 		<div class="card">
 			<div class="card-title">
 				<span class="d-none md:d-inline"><?= e($team['name']) ?> Tables</span>
@@ -111,7 +88,6 @@
 					</tbody>
 				</table>
 			</div>
-			<a class="card-link" href="">See all</a>
 		</div>
 	</div>
 

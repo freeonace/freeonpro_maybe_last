@@ -140,6 +140,93 @@
 		});
 	});
 </script>
+
+<script>
+	(() => {
+		const DURATION = 200;
+		let active = null;
+
+		function swapIcon(btn, name) {
+			const icon = btn.querySelector('[data-dropdown-icon]');
+			if (!icon || icon.textContent.trim() === name) return;
+			icon.classList.add('is-swapping');
+			setTimeout(() => {
+				icon.textContent = name;
+				icon.classList.remove('is-swapping');
+			}, DURATION / 2);
+		}
+
+		function position(btn, menu) {
+			const r = btn.getBoundingClientRect();
+			const w = menu.offsetWidth;
+			let left = btn.dataset.dropdownAlign === 'end' ? r.right - w : r.left;
+			left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+			menu.style.top = `${r.bottom + 6}px`;
+			menu.style.left = `${left}px`;
+		}
+
+		function open(btn) {
+			const menu = document.getElementById(btn.dataset.dropdownToggle);
+			if (!menu) return;
+			if (active) close();
+
+			const icon = btn.querySelector('[data-dropdown-icon]');
+			if (icon && !btn.dataset.iconOpen) btn.dataset.iconOpen = icon.textContent.trim();
+
+			menu.hidden = false;
+			requestAnimationFrame(() => menu.classList.add('is-open'));
+			btn.setAttribute('aria-expanded', 'true');
+			swapIcon(btn, btn.dataset.iconClose || 'close');
+			active = { btn, menu };
+		}
+
+		function close() {
+			if (!active) return;
+			const { btn, menu } = active;
+			active = null;
+			menu.classList.remove('is-open');
+			btn.setAttribute('aria-expanded', 'false');
+			swapIcon(btn, btn.dataset.iconOpen || 'filter_list');
+			setTimeout(() => {
+				if (!menu.classList.contains('is-open')) menu.hidden = true;
+			}, DURATION);
+		}
+
+		document.addEventListener('click', (e) => {
+			const btn = e.target.closest('[data-dropdown-toggle]');
+			if (btn) {
+				active && active.btn === btn ? close() : open(btn);
+				return;
+			}
+			if (!active) return;
+
+			const opt = e.target.closest('[data-dropdown-select]');
+			if (opt && active.menu.contains(opt)) {
+				const text = opt.textContent.trim();
+				const label = active.btn.querySelector('[data-dropdown-label]');
+				if (label) label.textContent = text;
+
+				active.menu.dispatchEvent(new CustomEvent('dropdown:select', {
+					bubbles: true,
+					detail: { value: opt.dataset.dropdownSelect, label: text }
+				}));
+				close();
+				return;
+			}
+			if (!active.menu.contains(e.target) || e.target.closest('[data-dropdown-close]')) close();
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && active) {
+				active.btn.focus();
+				close();
+			}
+		});
+
+		window.addEventListener('scroll', () => active && position(active.btn, active.menu), true);
+		window.addEventListener('resize', () => active && position(active.btn, active.menu));
+	})();
+</script>
 <!--
 <script>
 	(function () {

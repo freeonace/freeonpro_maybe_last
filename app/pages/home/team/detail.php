@@ -32,7 +32,12 @@ $age    = $estTs ? (new DateTime('@' . $estTs))->diff(new DateTime())->y : null;
 	<div class="team-detail-banner">
 		<div class="lg:container">
 			<div class="team-detail-content">
-				<img src="<?= e(team_logo((int)$team['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+				<div class="team-detail-logo">
+					<div class="team-detail-star"></div>
+					<div class="team-detail-img">
+						<img src="<?= e(team_logo((int)$team['id'])) ?>" alt="" loading="lazy" onerror="this.onerror=null;this.src='<?= e($fallback) ?>'">
+					</div>
+				</div>
 				<div class="team-detail-info">
 					<div class="team-detail-name">
 						<span class="team-alt"><?= e($team['alt']) ?></span>
